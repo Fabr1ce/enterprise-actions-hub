@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:artifact-registry:1"
+json_pointer: "/entries/0/owner"
+keyword: "pattern"
+rationale: "Owners are agent-1 to agent-9 or the human project owner."

@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:program-status:1"
+json_pointer: "/final_readiness"
+keyword: "enum"
+rationale: "Final readiness is only SPEC-GO or NO-GO."

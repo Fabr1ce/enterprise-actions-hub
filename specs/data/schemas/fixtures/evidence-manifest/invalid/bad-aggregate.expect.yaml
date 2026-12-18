@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:evidence-manifest:1"
+json_pointer: "/aggregate_result"
+keyword: "enum"
+rationale: "Aggregate results are limited to pass, pass-with-gaps, fail, or blocked."

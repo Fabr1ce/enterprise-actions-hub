@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:artifact-registry:1"
+json_pointer: "/entries/0"
+keyword: "required"
+rationale: "A placeholder must name its final owner and phase so it never silently becomes final."

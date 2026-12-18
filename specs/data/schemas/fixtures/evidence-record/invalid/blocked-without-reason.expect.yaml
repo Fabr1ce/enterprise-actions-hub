@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:evidence-record:1"
+json_pointer: ""
+keyword: "required"
+rationale: "A blocked run must say why it was blocked."

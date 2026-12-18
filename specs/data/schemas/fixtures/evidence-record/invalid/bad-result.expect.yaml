@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:evidence-record:1"
+json_pointer: "/result"
+keyword: "enum"
+rationale: "Results are pass, fail, or blocked; nothing else counts as evidence."

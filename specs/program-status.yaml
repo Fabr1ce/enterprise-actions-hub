@@ -1,0 +1,24 @@
+# EAH specification program status. Owner: agent-2. Schema: specs/data/schemas/program-status.schema.json
+# The consistency checker rejects any next_permitted_action that skips a checkpoint or gate.
+schema_version: 1
+record_type: program-status
+program: enterprise-actions-hub-specification
+updated_at: "2026-12-18T05:30:00Z"
+current_stage: bootstrap
+stage_state: in-progress
+latest_candidate_commit: null
+latest_approved_commit: null
+approval_lineage: []
+blockers: [CLM-006]
+active_changes: []
+next_permitted_action:
+  action: execute-stage
+  stage: phase-0
+  description: "Bootstrap validation has passed (see specs/evidence/manifests/bootstrap.yaml). Phase 0 discovery may start. After Phase 0, stop for the human checkpoint."
+final_readiness: NO-GO
+implementation_authorization:
+  authorized: false
+  authorized_sha: null
+  repositories: []
+  record: null
+human_decisions: [CLM-001, CLM-002, CLM-003, CLM-004, CLM-005]

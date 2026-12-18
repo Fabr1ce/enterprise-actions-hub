@@ -1,0 +1,8 @@
+{
+  "name": "eah-spec-mermaid-validation",
+  "private": true,
+  "description": "Pinned Mermaid validation tool for the EAH specification workspace. Not production code.",
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "12.2.0"
+  }
+}

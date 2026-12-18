@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eah:spec:schema:artifact-registry:1",
+  "title": "EAH artifact registry",
+  "description": "Machine-readable registry of every artifact or artifact family (specs/artifact-registry.yaml). Every tracked file must match exactly one entry, or a directory or pattern entry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_type", "entries"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "record_type": { "const": "artifact-registry" },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "agent": { "type": "string", "pattern": "^(agent-[1-9]|human-project-owner)$" },
+    "stage": {
+      "enum": ["bootstrap", "phase-0", "phase-1", "phase-2", "phase-3", "phase-4", "phase-5", "phase-6", "phase-7", "phase-8", "phase-9"]
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "kind",
+        "owner",
+        "created_in",
+        "finalized_in",
+        "criticality",
+        "reviewers",
+        "status",
+        "controlling_approval",
+        "proposed_addition",
+        "description"
+      ],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["file", "directory", "pattern"] },
+        "owner": { "$ref": "#/$defs/agent" },
+        "contributors": { "type": "array", "items": { "$ref": "#/$defs/agent" } },
+        "created_in": { "$ref": "#/$defs/stage" },
+        "finalized_in": { "$ref": "#/$defs/stage" },
+        "criticality": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["architecture-critical", "security-critical", "process-critical", "standard"] }
+        },
+        "reviewers": { "type": "array", "items": { "$ref": "#/$defs/agent" } },
+        "status": { "enum": ["planned", "placeholder", "draft", "candidate", "approved", "superseded"] },
+        "controlling_approval": { "type": ["string", "null"] },
+        "proposed_addition": {
+          "description": "true when the artifact is not named in the v5 master prompt and is PROPOSED for approval at the next checkpoint.",
+          "type": "boolean"
+        },
+        "placeholder": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["final_owner", "final_phase"],
+          "properties": {
+            "final_owner": { "$ref": "#/$defs/agent" },
+            "final_phase": { "$ref": "#/$defs/stage" }
+          }
+        },
+        "workflow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["role", "name"],
+          "properties": {
+            "role": { "enum": ["shared-lifecycle", "required-workflow"] },
+            "name": { "type": "string", "minLength": 1 }
+          }
+        },
+        "description": { "type": "string", "minLength": 1 }
+      },
+      "if": { "properties": { "status": { "const": "placeholder" } } },
+      "then": { "required": ["placeholder"] }
+    }
+  }
+}

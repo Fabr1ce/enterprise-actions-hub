@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:id-registry:1"
+json_pointer: "/ranges/0/start"
+keyword: "minimum"
+rationale: "Identifiers start at 1; 000 is never allocated."

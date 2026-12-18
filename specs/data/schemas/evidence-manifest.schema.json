@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eah:spec:schema:evidence-manifest:1",
+  "title": "EAH aggregate stage evidence manifest",
+  "description": "Agent 7 aggregates the EVID run records for one stage. A manifest has its own non-EVID identifier and never replaces run records. candidate_commit is null when the manifest belongs to the commit that contains it; the SHA is then reported at the checkpoint and recorded in the checkpoint record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "schema_version",
+    "record_type",
+    "stage",
+    "candidate_commit",
+    "inputs_tree_digest",
+    "consolidated_by",
+    "created_at",
+    "coverage",
+    "required_checks",
+    "evid_refs",
+    "aggregate_result",
+    "gaps",
+    "reviewer"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^MANIFEST-[A-Z0-9][A-Z0-9-]*$"
+    },
+    "schema_version": { "const": 1 },
+    "record_type": { "const": "evidence-manifest" },
+    "stage": {
+      "enum": ["bootstrap", "phase-0", "phase-1", "phase-2", "phase-3", "phase-4", "phase-5", "phase-6", "phase-7", "phase-8", "phase-9"]
+    },
+    "candidate_commit": {
+      "type": ["string", "null"],
+      "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "inputs_tree_digest": { "$ref": "#/$defs/sha256" },
+    "consolidated_by": { "const": "agent-7" },
+    "created_at": { "$ref": "#/$defs/timestamp" },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "artifacts"],
+      "properties": {
+        "description": { "type": "string", "minLength": 1 },
+        "artifacts": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "required_checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check", "status", "evid_refs"],
+        "properties": {
+          "check": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "status": { "enum": ["pass", "fail", "blocked", "not-applicable"] },
+          "evid_refs": { "type": "array", "items": { "$ref": "#/$defs/evid" } },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "evid_refs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evid" } },
+    "aggregate_result": { "enum": ["pass", "pass-with-gaps", "fail", "blocked"] },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check", "status", "reason", "blocking"],
+        "properties": {
+          "check": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["blocked", "not-applicable"] },
+          "reason": { "type": "string", "minLength": 1 },
+          "blocking": { "type": "boolean" }
+        }
+      }
+    },
+    "reviewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "independent", "note"],
+      "properties": {
+        "role": { "type": "string", "minLength": 1 },
+        "independent": { "type": "boolean" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "evid": { "type": "string", "pattern": "^EVID-[0-9]{3,}$" },
+    "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    }
+  }
+}

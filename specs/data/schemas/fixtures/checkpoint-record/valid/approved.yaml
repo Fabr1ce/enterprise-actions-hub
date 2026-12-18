@@ -1,0 +1,26 @@
+schema_version: 1
+record_type: checkpoint-record
+stage: phase-0
+gate: checkpoint
+candidate_commit: "0123456789abcdef0123456789abcdef01234567"
+approver:
+  identity: example-owner
+  role: human-project-owner
+decision: APPROVED
+decided_at: "2026-12-14T00:00:00Z"
+approved_scope:
+  - "Bootstrap and Phase 0 discovery baseline"
+conditions: []
+blocking_decisions:
+  - item_id: OQ-001
+    decision: blocking
+    rationale: "Product and version decide platform capabilities."
+approval_message:
+  reference: "chat-session-example/message-0001"
+  timestamp: "2026-12-14T00:00:00Z"
+  digest: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  excerpt: "Approved."
+approval_lineage: []
+supersedes: null
+recorded_by: agent-2
+final_readiness_at_decision: NO-GO

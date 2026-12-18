@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:checkpoint-record:1"
+json_pointer: "/decision"
+keyword: "enum"
+rationale: "Only the four human checkpoint decision values are allowed; an agent cannot invent an approval state."

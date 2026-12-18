@@ -1,0 +1,94 @@
+# EAH structured claim register. Owner: agent-2 (consolidates every agent's claims).
+# Schema: specs/data/schemas/claim-register.schema.json
+# epistemic_state and decision_status are separate. APPROVED is a decision status only.
+# blocking.human_decision stays null until the human project owner decides at a checkpoint;
+# an unconfirmed blocking classification is treated as blocking.
+schema_version: 1
+record_type: claim-register
+claims:
+  - id: CLM-001
+    statement: "The specification workspace is ~/Documents/Practice/agentic-ai/original-projects/enterprise-actions-hub, a separate Git repository of its own. The two Git repositories that physically contain it (~/Documents and ~/Documents/Practice/agentic-ai) are not modified."
+    owner: agent-2
+    affected_artifacts: [specs/program-status.yaml, AGENTS.md]
+    epistemic_state: GIVEN
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded human decision; nothing depends on an unresolved answer.", human_decision: null}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, user messages '1 - its own repo not nested' and 'Put it under ~/Documents/Practice/agentic-ai/original-projects'"}
+    related_ids: [RISK-001]
+  - id: CLM-002
+    statement: "Git use is limited to git init and local commits (the bootstrap baseline and the Phase 0 candidate). No remote, push, GitHub repository creation, or pull request is authorized."
+    owner: agent-2
+    affected_artifacts: [AGENTS.md]
+    epistemic_state: GIVEN
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded human decision.", human_decision: null}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, user answer '2=a' (local only)"}
+    related_ids: []
+  - id: CLM-003
+    statement: "Phase 0 uses public evidence only: the public reference repository and official GitHub documentation. No enterprise credentials are provided, so every enterprise-specific fact is OPEN and the expected final readiness is NO-GO."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/program-status.yaml]
+    epistemic_state: GIVEN
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded human decision.", human_decision: null}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, user answer '3=a' (public evidence only)"}
+    related_ids: []
+  - id: CLM-004
+    statement: "If a validation tool cannot be installed, its check is recorded as blocked and work continues only when that check is not required at the current stage. A required blocked bootstrap check stops the run."
+    owner: agent-2
+    affected_artifacts: [specs/toolchain.md]
+    epistemic_state: GIVEN
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded human decision.", human_decision: null}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, user answer '2. a' (record and continue)"}
+    related_ids: []
+  - id: CLM-005
+    statement: "Phase 0 inspects no sources beyond the reference repository and official GitHub documentation."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: GIVEN
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded human decision.", human_decision: null}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, user answer '3. a' (no additional sources)"}
+    related_ids: []
+  - id: CLM-006
+    statement: "Process conventions not named in v5 are PROPOSED: the CLM identifier prefix; the claim register at specs/claim-register.yaml; checkpoint records at specs/approvals/<stage>.yaml; evidence split into specs/evidence/runs, outputs, and manifests; MANIFEST- identifiers; the tools/ validation directory, pytest.ini, and .gitignore; and the artifact-registry, program-status, id-registry, and claim-register record formats."
+    owner: agent-2
+    affected_artifacts: [AGENTS.md, specs/artifact-registry.yaml, specs/claim-register.yaml, specs/program-status.yaml, tools]
+    epistemic_state: PROPOSED
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "Every later stage records evidence, claims, and approvals in these formats. If they are rejected, the process artifacts must be reworked before Phase 1.", human_decision: null}
+    sources: []
+    related_ids: []
+  - id: CLM-007
+    statement: "One authoring session performs the agent-2 to agent-8 roles and records the owning role for each artifact. Reviews in this session are not independent. agent-9 must run later in a fresh session, with a different model family or a human for critical artifacts."
+    owner: agent-2
+    affected_artifacts: [AGENTS.md, specs/artifact-registry.yaml]
+    epistemic_state: PROPOSED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Phase 0 does not require independent review. Independence is enforced at the Phase 7 readiness gate.", human_decision: null}
+    sources: []
+    related_ids: [RISK-002]
+  - id: CLM-300
+    statement: "Five schemas beyond the two required by v5 are PROPOSED: evidence-record, program-status, artifact-registry, id-registry, and claim-register. They make machine-readable artifacts that v5 already requires checkable."
+    owner: agent-5
+    affected_artifacts: [specs/data/schemas, specs/data/versioning-strategy.md]
+    epistemic_state: PROPOSED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Additive. The approval question is covered by CLM-006.", human_decision: null}
+    sources: []
+    related_ids: [CLM-006]
+  - id: CLM-500
+    statement: "The bootstrap toolchain selections are PROPOSED as recorded in specs/toolchain.md: ruamel.yaml 0.19.1 (YAML 1.2), jsonschema 4.26.0, check-jsonschema 0.38.2, pytest 9.2.0, lychee 0.24.2, and @mermaid-js/mermaid-cli 12.2.0."
+    owner: agent-7
+    affected_artifacts: [specs/toolchain.md, tools]
+    epistemic_state: PROPOSED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "These are the v5 section 8 defaults with no replacement. The pins can change later through the toolchain update procedure.", human_decision: null}
+    sources: []
+    related_ids: [RISK-500, RISK-501]

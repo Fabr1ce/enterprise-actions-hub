@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eah:spec:schema:checkpoint-record:1",
+  "title": "EAH human checkpoint record",
+  "description": "A human checkpoint or gate decision on an exact candidate commit. Written by Agent 2 only after an explicit human decision. Stored as specs/approvals/<stage>.yaml. Never edited after commit; later decisions supersede it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_type",
+    "stage",
+    "gate",
+    "candidate_commit",
+    "approver",
+    "decision",
+    "decided_at",
+    "approved_scope",
+    "conditions",
+    "blocking_decisions",
+    "approval_message",
+    "approval_lineage",
+    "supersedes",
+    "recorded_by",
+    "final_readiness_at_decision"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "record_type": { "const": "checkpoint-record" },
+    "stage": {
+      "enum": ["phase-0", "phase-1", "phase-2", "phase-3", "phase-4", "phase-5", "phase-6", "phase-7"]
+    },
+    "gate": { "enum": ["checkpoint", "review-entry-gate", "readiness-gate"] },
+    "candidate_commit": { "$ref": "#/$defs/git_sha" },
+    "approver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identity", "role"],
+      "properties": {
+        "identity": { "type": "string", "minLength": 1 },
+        "role": { "const": "human-project-owner" }
+      }
+    },
+    "decision": { "enum": ["APPROVED", "APPROVED_WITH_CONDITIONS", "REJECTED", "BLOCKED"] },
+    "decided_at": { "$ref": "#/$defs/timestamp" },
+    "approved_scope": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "conditions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "blocking_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item_id", "decision", "rationale"],
+        "properties": {
+          "item_id": { "$ref": "#/$defs/eah_id" },
+          "decision": { "enum": ["blocking", "non-blocking"] },
+          "rationale": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "approval_message": {
+      "description": "Reference to the human message. Never the full conversation, secrets, or unnecessary personal data.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference", "timestamp", "digest", "excerpt"],
+      "properties": {
+        "reference": { "type": "string", "minLength": 1 },
+        "timestamp": { "$ref": "#/$defs/timestamp" },
+        "digest": { "$ref": "#/$defs/sha256" },
+        "excerpt": { "type": "string", "maxLength": 280 }
+      }
+    },
+    "approval_lineage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stage", "record", "commit"],
+        "properties": {
+          "stage": { "type": "string", "minLength": 1 },
+          "record": { "type": "string", "minLength": 1 },
+          "commit": { "$ref": "#/$defs/git_sha" }
+        }
+      }
+    },
+    "supersedes": { "type": ["string", "null"] },
+    "recorded_by": { "const": "agent-2" },
+    "final_readiness_at_decision": { "enum": ["SPEC-GO", "NO-GO"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "decision": { "const": "APPROVED_WITH_CONDITIONS" } } },
+      "then": { "properties": { "conditions": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "decision": { "enum": ["APPROVED", "APPROVED_WITH_CONDITIONS"] } } },
+      "then": { "properties": { "approved_scope": { "minItems": 1 } } }
+    }
+  ],
+  "$defs": {
+    "git_sha": { "type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$" },
+    "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "eah_id": {
+      "type": "string",
+      "pattern": "^(FR|NFR|EPIC|FEAT|STORY|TASK|AC|TEST|EVID|THREAT|CTRL|POL|RULE|OQ|ASM|ADR|RISK|FIND|CLM)-[0-9]{3,}$"
+    }
+  }
+}

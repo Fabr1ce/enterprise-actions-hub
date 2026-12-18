@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:checkpoint-record:1"
+json_pointer: "/approval_message/excerpt"
+keyword: "maxLength"
+rationale: "Approval message excerpts stay short so conversation content is not stored."

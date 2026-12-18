@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:evidence-record:1"
+json_pointer: "/id"
+keyword: "pattern"
+rationale: "Run records use zero-padded EVID identifiers with at least three digits."

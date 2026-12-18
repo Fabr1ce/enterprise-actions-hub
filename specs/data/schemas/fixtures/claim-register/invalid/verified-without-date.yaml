@@ -1,0 +1,16 @@
+schema_version: 1
+record_type: claim-register
+claims:
+  - id: CLM-001
+    statement: "The workspace path is fixed by the human project owner."
+    owner: agent-2
+    affected_artifacts: [specs/program-status.yaml]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking:
+      proposed: false
+      rationale: "Recorded decision."
+      human_decision: null
+    sources: [{kind: derived, ref: "x"}]
+
+    related_ids: []

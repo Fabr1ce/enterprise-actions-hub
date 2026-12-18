@@ -1,0 +1,88 @@
+# EAH identifier registry. Owner: agent-2. Schema: specs/data/schemas/id-registry.schema.json
+# Ranges are allocated before parallel work. Extending or adding a range is a registry change.
+# Shared prefixes (OQ, ASM, RISK, CLM) use one block per agent:
+#   agent-2 001-099, agent-3 100-199, agent-4 200-299, agent-5 300-399,
+#   agent-6 400-499, agent-7 500-599, agent-8 600-699, agent-1 700-799, agent-9 900-999.
+schema_version: 1
+record_type: id-registry
+minimum_digits: 3
+prefixes:
+  - {prefix: FR, meaning: Functional requirement, proposed_addition: false}
+  - {prefix: NFR, meaning: Non-functional requirement, proposed_addition: false}
+  - {prefix: EPIC, meaning: Implementation epic, proposed_addition: false}
+  - {prefix: FEAT, meaning: Feature within an epic, proposed_addition: false}
+  - {prefix: STORY, meaning: Story within a feature, proposed_addition: false}
+  - {prefix: TASK, meaning: Implementation backlog task, proposed_addition: false}
+  - {prefix: AC, meaning: Acceptance criterion, proposed_addition: false}
+  - {prefix: TEST, meaning: Test case or test specification, proposed_addition: false}
+  - {prefix: EVID, meaning: Validation evidence run record, proposed_addition: false}
+  - {prefix: THREAT, meaning: Threat-model entry, proposed_addition: false}
+  - {prefix: CTRL, meaning: Security or governance control, proposed_addition: false}
+  - {prefix: POL, meaning: Governance policy, proposed_addition: false}
+  - {prefix: RULE, meaning: Executable policy rule, proposed_addition: false}
+  - {prefix: OQ, meaning: Open question, proposed_addition: false}
+  - {prefix: ASM, meaning: Assumption, proposed_addition: false}
+  - {prefix: ADR, meaning: Architecture decision record, proposed_addition: false}
+  - {prefix: RISK, meaning: Risk register entry, proposed_addition: false}
+  - {prefix: FIND, meaning: Review finding, proposed_addition: false}
+  - {prefix: CLM, meaning: Material claim in the structured claim register (PROPOSED in CLM-006), proposed_addition: true}
+ranges:
+  - {prefix: FR, start: 1, end: 999, owner: agent-1, purpose: Product requirements}
+  - {prefix: NFR, start: 1, end: 999, owner: agent-1, purpose: Product requirements}
+  - {prefix: AC, start: 1, end: 999, owner: agent-1, purpose: Product acceptance criteria}
+  - {prefix: EPIC, start: 1, end: 99, owner: agent-2, purpose: Implementation epics (001-010 fixed by the master prompt)}
+  - {prefix: FEAT, start: 1, end: 999, owner: agent-2, purpose: Backlog consolidated by agent-2}
+  - {prefix: STORY, start: 1, end: 999, owner: agent-2, purpose: Backlog consolidated by agent-2}
+  - {prefix: TASK, start: 1, end: 999, owner: agent-2, purpose: Backlog consolidated by agent-2}
+  - {prefix: ADR, start: 1, end: 999, owner: agent-2, purpose: Architecture decision records}
+  - {prefix: TEST, start: 1, end: 999, owner: agent-7, purpose: Test specifications}
+  - {prefix: EVID, start: 1, end: 9999, owner: agent-7, purpose: Validation run records written by tools/validate/run_check.py}
+  - {prefix: THREAT, start: 1, end: 999, owner: agent-4, purpose: Threat model}
+  - {prefix: CTRL, start: 1, end: 999, owner: agent-4, purpose: Security and governance controls}
+  - {prefix: POL, start: 1, end: 999, owner: agent-4, purpose: Governance policies}
+  - {prefix: RULE, start: 1, end: 999, owner: agent-4, purpose: Executable policy rules}
+  - {prefix: FIND, start: 1, end: 499, owner: agent-9, purpose: Independent review findings}
+  - {prefix: FIND, start: 500, end: 999, owner: agent-2, purpose: Cross-agent review findings}
+  - {prefix: OQ, start: 1, end: 99, owner: agent-2, purpose: Solution Architect}
+  - {prefix: OQ, start: 100, end: 199, owner: agent-3, purpose: GitHub Platform Architect}
+  - {prefix: OQ, start: 200, end: 299, owner: agent-4, purpose: Governance and Security Architect}
+  - {prefix: OQ, start: 300, end: 399, owner: agent-5, purpose: Data Architect}
+  - {prefix: OQ, start: 400, end: 499, owner: agent-6, purpose: Automation Architect}
+  - {prefix: OQ, start: 500, end: 599, owner: agent-7, purpose: Quality and Reliability Architect}
+  - {prefix: OQ, start: 600, end: 699, owner: agent-8, purpose: Developer Experience Architect}
+  - {prefix: OQ, start: 700, end: 799, owner: agent-1, purpose: Product Architect}
+  - {prefix: ASM, start: 1, end: 99, owner: agent-2, purpose: Solution Architect}
+  - {prefix: ASM, start: 100, end: 199, owner: agent-3, purpose: GitHub Platform Architect}
+  - {prefix: ASM, start: 200, end: 299, owner: agent-4, purpose: Governance and Security Architect}
+  - {prefix: ASM, start: 300, end: 399, owner: agent-5, purpose: Data Architect}
+  - {prefix: ASM, start: 400, end: 499, owner: agent-6, purpose: Automation Architect}
+  - {prefix: ASM, start: 500, end: 599, owner: agent-7, purpose: Quality and Reliability Architect}
+  - {prefix: ASM, start: 600, end: 699, owner: agent-8, purpose: Developer Experience Architect}
+  - {prefix: ASM, start: 700, end: 799, owner: agent-1, purpose: Product Architect}
+  - {prefix: RISK, start: 1, end: 99, owner: agent-2, purpose: Solution Architect}
+  - {prefix: RISK, start: 100, end: 199, owner: agent-3, purpose: GitHub Platform Architect}
+  - {prefix: RISK, start: 200, end: 299, owner: agent-4, purpose: Governance and Security Architect}
+  - {prefix: RISK, start: 300, end: 399, owner: agent-5, purpose: Data Architect}
+  - {prefix: RISK, start: 400, end: 499, owner: agent-6, purpose: Automation Architect}
+  - {prefix: RISK, start: 500, end: 599, owner: agent-7, purpose: Quality and Reliability Architect}
+  - {prefix: RISK, start: 600, end: 699, owner: agent-8, purpose: Developer Experience Architect}
+  - {prefix: RISK, start: 700, end: 799, owner: agent-1, purpose: Product Architect}
+  - {prefix: CLM, start: 1, end: 99, owner: agent-2, purpose: Solution Architect}
+  - {prefix: CLM, start: 100, end: 199, owner: agent-3, purpose: GitHub Platform Architect}
+  - {prefix: CLM, start: 200, end: 299, owner: agent-4, purpose: Governance and Security Architect}
+  - {prefix: CLM, start: 300, end: 399, owner: agent-5, purpose: Data Architect}
+  - {prefix: CLM, start: 400, end: 499, owner: agent-6, purpose: Automation Architect}
+  - {prefix: CLM, start: 500, end: 599, owner: agent-7, purpose: Quality and Reliability Architect}
+  - {prefix: CLM, start: 600, end: 699, owner: agent-8, purpose: Developer Experience Architect}
+  - {prefix: CLM, start: 700, end: 799, owner: agent-1, purpose: Product Architect}
+reserved:
+  - {id: EPIC-001, reason: "Required epic: platform foundation", define_in: phase-6}
+  - {id: EPIC-002, reason: "Required epic: developer experience and intake", define_in: phase-6}
+  - {id: EPIC-003, reason: "Required epic: governance and policy engine", define_in: phase-6}
+  - {id: EPIC-004, reason: "Required epic: security validation", define_in: phase-6}
+  - {id: EPIC-005, reason: "Required epic: controlled publishing", define_in: phase-6}
+  - {id: EPIC-006, reason: "Required epic: enterprise distribution", define_in: phase-6}
+  - {id: EPIC-007, reason: "Required epic: organization reconciliation", define_in: phase-6}
+  - {id: EPIC-008, reason: "Required epic: upstream update management", define_in: phase-6}
+  - {id: EPIC-009, reason: "Required epic: lifecycle management", define_in: phase-6}
+  - {id: EPIC-010, reason: "Required epic: analytics and operational reporting", define_in: phase-6}

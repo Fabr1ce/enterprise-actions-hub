@@ -1,0 +1,5 @@
+# Pinned validation toolchain (see specs/toolchain.md). Install into a local .venv only.
+check-jsonschema==0.38.2
+jsonschema==4.26.0
+ruamel.yaml==0.19.1
+pytest==9.2.0

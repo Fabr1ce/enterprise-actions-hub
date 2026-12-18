@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:checkpoint-record:1"
+json_pointer: "/conditions"
+keyword: "minItems"
+rationale: "APPROVED_WITH_CONDITIONS must record at least one condition."

@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eah:spec:schema:program-status:1",
+  "title": "EAH specification program status",
+  "description": "The resume state for the specification program (specs/program-status.yaml). The consistency checker rejects a next_permitted_action that skips a gate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_type",
+    "program",
+    "updated_at",
+    "current_stage",
+    "stage_state",
+    "latest_candidate_commit",
+    "latest_approved_commit",
+    "approval_lineage",
+    "blockers",
+    "active_changes",
+    "next_permitted_action",
+    "final_readiness",
+    "implementation_authorization",
+    "human_decisions"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "record_type": { "const": "program-status" },
+    "program": { "const": "enterprise-actions-hub-specification" },
+    "updated_at": { "$ref": "#/$defs/timestamp" },
+    "current_stage": { "$ref": "#/$defs/stage" },
+    "stage_state": {
+      "enum": ["in-progress", "awaiting-checkpoint", "approved", "approved-with-conditions", "rejected", "blocked"]
+    },
+    "latest_candidate_commit": {
+      "description": "null while the candidate is the commit that contains this file. The SHA is reported at the checkpoint and recorded in the checkpoint record.",
+      "type": ["string", "null"],
+      "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "latest_approved_commit": {
+      "type": ["string", "null"],
+      "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "approval_lineage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["stage", "record", "commit", "decision"],
+        "properties": {
+          "stage": { "$ref": "#/$defs/stage" },
+          "record": { "type": "string", "minLength": 1 },
+          "commit": { "type": "string", "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$" },
+          "decision": { "enum": ["APPROVED", "APPROVED_WITH_CONDITIONS", "REJECTED", "BLOCKED"] }
+        }
+      }
+    },
+    "blockers": { "type": "array", "items": { "$ref": "#/$defs/eah_id" } },
+    "active_changes": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "next_permitted_action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "stage", "description"],
+      "properties": {
+        "action": {
+          "enum": [
+            "complete-bootstrap",
+            "execute-stage",
+            "human-checkpoint-decision",
+            "remediate-and-resubmit",
+            "human-decision-required",
+            "independent-review",
+            "human-implementation-authorization",
+            "stop"
+          ]
+        },
+        "stage": { "$ref": "#/$defs/stage" },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "final_readiness": { "enum": ["SPEC-GO", "NO-GO"] },
+    "implementation_authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorized", "authorized_sha", "repositories", "record"],
+      "properties": {
+        "authorized": { "type": "boolean" },
+        "authorized_sha": { "type": ["string", "null"], "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$" },
+        "repositories": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "record": { "type": ["string", "null"] }
+      },
+      "if": { "properties": { "authorized": { "const": true } } },
+      "then": {
+        "properties": {
+          "authorized_sha": { "type": "string" },
+          "repositories": { "minItems": 1 },
+          "record": { "type": "string" }
+        }
+      }
+    },
+    "human_decisions": {
+      "description": "Claim IDs of GIVEN human decisions that govern the program (workspace path, Git scope, access mode, tool policy).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/eah_id" }
+    }
+  },
+  "$defs": {
+    "stage": {
+      "enum": ["bootstrap", "phase-0", "phase-1", "phase-2", "phase-3", "phase-4", "phase-5", "phase-6", "phase-7", "phase-8", "phase-9"]
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "eah_id": {
+      "type": "string",
+      "pattern": "^(FR|NFR|EPIC|FEAT|STORY|TASK|AC|TEST|EVID|THREAT|CTRL|POL|RULE|OQ|ASM|ADR|RISK|FIND|CLM)-[0-9]{3,}$"
+    }
+  }
+}

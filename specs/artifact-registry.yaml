@@ -1,0 +1,1696 @@
+# EAH artifact registry. Owner: agent-2. Schema: specs/data/schemas/artifact-registry.schema.json
+# Every tracked file must be covered. Best match: exact file, then longest pattern, then longest directory.
+schema_version: 1
+record_type: artifact-registry
+entries:
+- path: AGENTS.md
+  kind: file
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-0
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-9
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: Standing authoritative rules; changes need checkpoint approval.
+- path: README.md
+  kind: file
+  owner: agent-8
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-8
+    final_phase: phase-5
+  description: Bootstrap placeholder readme.
+- path: CONTRIBUTING.md
+  kind: file
+  owner: agent-8
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-8
+    final_phase: phase-5
+  description: Bootstrap placeholder contribution guide.
+- path: .gitignore
+  kind: file
+  owner: agent-7
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-2
+  status: draft
+  controlling_approval: null
+  proposed_addition: true
+  description: Ignores local tooling and scratch space.
+- path: pytest.ini
+  kind: file
+  owner: agent-7
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-2
+  status: draft
+  controlling_approval: null
+  proposed_addition: true
+  description: Pytest configuration for validator tests.
+- path: tools
+  kind: directory
+  owner: agent-7
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-2
+  status: draft
+  controlling_approval: null
+  proposed_addition: true
+  description: 'Validation tooling: pinned requirements, strict YAML loader, fixture runner, consistency checker, evidence writer, Mermaid lock file. Specification-validation tooling only, not production code.'
+- path: specs/program-status.yaml
+  kind: file
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-9
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-9
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: Resume state and next permitted action.
+- path: specs/artifact-registry.yaml
+  kind: file
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-7
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-9
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: This registry.
+- path: specs/id-registry.yaml
+  kind: file
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-7
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-9
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: Identifier prefixes, ranges, reservations.
+- path: specs/claim-register.yaml
+  kind: file
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-7
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-9
+  status: draft
+  controlling_approval: null
+  proposed_addition: true
+  description: Structured claim register (location PROPOSED in CLM-006).
+- path: specs/glossary.md
+  kind: file
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-7
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: Domain terms and abbreviations.
+- path: specs/open-questions-and-assumptions.md
+  kind: file
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-7
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-9
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: OQ- and ASM- entries consolidated from all agents.
+- path: specs/risk-register.md
+  kind: file
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-6
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-9
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: RISK- entries consolidated from all agents.
+- path: specs/toolchain.md
+  kind: file
+  owner: agent-7
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-2
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: Pinned validation toolchain.
+- path: specs/evidence/runs/*.yaml
+  kind: pattern
+  owner: agent-7
+  created_in: bootstrap
+  finalized_in: phase-9
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-9
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: One EVID run record per validation run.
+- path: specs/evidence/outputs/*.txt
+  kind: pattern
+  owner: agent-7
+  created_in: bootstrap
+  finalized_in: phase-9
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-9
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: Captured output for each EVID run.
+- path: specs/evidence/manifests/*.yaml
+  kind: pattern
+  owner: agent-7
+  created_in: bootstrap
+  finalized_in: phase-9
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-9
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: Aggregate stage manifests (MANIFEST- identifiers).
+- path: specs/approvals
+  kind: directory
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-7
+  criticality:
+  - security-critical
+  reviewers:
+  - human-project-owner
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-2
+    final_phase: phase-7
+  description: Skeleton directory (.gitkeep only) for human checkpoint records, written only after explicit human decisions.
+- path: specs/discovery
+  kind: directory
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-0
+  criticality:
+  - standard
+  reviewers:
+  - agent-3
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-2
+    final_phase: phase-0
+  description: Skeleton directory (.gitkeep only) for the discovery report.
+- path: specs/discovery/discovery-report.md
+  kind: file
+  owner: agent-2
+  contributors:
+  - agent-3
+  - agent-4
+  - agent-7
+  created_in: phase-0
+  finalized_in: phase-0
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-3
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: Phase 0 discovery report.
+- path: specs/product
+  kind: directory
+  owner: agent-1
+  created_in: bootstrap
+  finalized_in: phase-1
+  criticality:
+  - standard
+  reviewers:
+  - agent-2
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-1
+    final_phase: phase-1
+  description: Skeleton directory (.gitkeep only) for product specifications.
+- path: specs/product/PRD.md
+  kind: file
+  owner: agent-1
+  created_in: phase-1
+  finalized_in: phase-1
+  criticality:
+  - standard
+  reviewers:
+  - agent-2
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: Product requirements document.
+- path: specs/product/personas.md
+  kind: file
+  owner: agent-1
+  created_in: phase-1
+  finalized_in: phase-1
+  criticality:
+  - standard
+  reviewers:
+  - agent-2
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: Personas.
+- path: specs/product/user-journeys.md
+  kind: file
+  owner: agent-1
+  created_in: phase-1
+  finalized_in: phase-1
+  criticality:
+  - standard
+  reviewers:
+  - agent-2
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: User journeys.
+- path: specs/product/requirements.md
+  kind: file
+  owner: agent-1
+  created_in: phase-1
+  finalized_in: phase-1
+  criticality:
+  - standard
+  reviewers:
+  - agent-2
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: FR- and NFR- requirements.
+- path: specs/product/acceptance-criteria.md
+  kind: file
+  owner: agent-1
+  created_in: phase-1
+  finalized_in: phase-1
+  criticality:
+  - standard
+  reviewers:
+  - agent-2
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: AC- acceptance criteria.
+- path: specs/product/success-metrics.md
+  kind: file
+  owner: agent-1
+  created_in: phase-1
+  finalized_in: phase-1
+  criticality:
+  - standard
+  reviewers:
+  - agent-2
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: Success metrics.
+- path: specs/architecture
+  kind: directory
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-9
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-2
+    final_phase: phase-2
+  description: Skeleton directory (.gitkeep only) for architecture specifications.
+- path: specs/architecture/target-architecture.md
+  kind: file
+  owner: agent-2
+  created_in: phase-2
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Architecture: target architecture.'
+- path: specs/architecture/component-design.md
+  kind: file
+  owner: agent-2
+  created_in: phase-2
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Architecture: component design.'
+- path: specs/architecture/integration-design.md
+  kind: file
+  owner: agent-2
+  created_in: phase-2
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Architecture: integration design.'
+- path: specs/architecture/data-flows.md
+  kind: file
+  owner: agent-2
+  created_in: phase-2
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Architecture: data flows.'
+- path: specs/architecture/observability.md
+  kind: file
+  owner: agent-2
+  created_in: phase-2
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Architecture: observability.'
+- path: specs/architecture/scalability.md
+  kind: file
+  owner: agent-2
+  created_in: phase-2
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Architecture: scalability.'
+- path: specs/architecture/failure-management.md
+  kind: file
+  owner: agent-2
+  created_in: phase-2
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Architecture: failure management.'
+- path: specs/architecture/security-boundaries.md
+  kind: file
+  owner: agent-2
+  created_in: phase-2
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  - security-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Architecture: security boundaries.'
+- path: specs/architecture/analytics-and-reporting.md
+  kind: file
+  owner: agent-2
+  created_in: phase-2
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Architecture: analytics and reporting.'
+- path: specs/architecture/decisions
+  kind: directory
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-9
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-2
+    final_phase: phase-2
+  description: Skeleton directory (.gitkeep only) for ADR- architecture decision records.
+- path: specs/github
+  kind: directory
+  owner: agent-3
+  created_in: bootstrap
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-4
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-3
+    final_phase: phase-2
+  description: Skeleton directory (.gitkeep only) for GitHub platform specifications.
+- path: specs/github/organization-model.md
+  kind: file
+  owner: agent-3
+  created_in: phase-2
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-4
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'GitHub: organization model.'
+- path: specs/github/repository-structure.md
+  kind: file
+  owner: agent-3
+  created_in: phase-2
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-4
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'GitHub: repository structure.'
+- path: specs/github/app-architecture.md
+  kind: file
+  owner: agent-3
+  created_in: phase-2
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  - security-critical
+  reviewers:
+  - agent-4
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'GitHub: app architecture.'
+- path: specs/github/app-permissions.md
+  kind: file
+  owner: agent-3
+  created_in: phase-2
+  finalized_in: phase-5
+  criticality:
+  - security-critical
+  reviewers:
+  - agent-4
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'GitHub: app permissions. Provisional in Phase 2, final against exact Phase 5 endpoints.'
+- path: specs/github/security-baseline.md
+  kind: file
+  owner: agent-3
+  created_in: phase-2
+  finalized_in: phase-4
+  criticality:
+  - security-critical
+  reviewers:
+  - agent-4
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'GitHub: security baseline. Provisional in Phase 2, final in Phase 4.'
+- path: specs/github/distribution-model.md
+  kind: file
+  owner: agent-3
+  created_in: phase-2
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-4
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'GitHub: distribution model.'
+- path: specs/github/api-limitations.md
+  kind: file
+  owner: agent-3
+  created_in: phase-2
+  finalized_in: phase-2
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-4
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'GitHub: api limitations.'
+- path: specs/governance
+  kind: directory
+  owner: agent-4
+  created_in: bootstrap
+  finalized_in: phase-3
+  criticality:
+  - security-critical
+  reviewers:
+  - agent-9
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-4
+    final_phase: phase-3
+  description: Skeleton directory (.gitkeep only) for governance specifications.
+- path: specs/governance/governance-model.md
+  kind: file
+  owner: agent-4
+  created_in: phase-3
+  finalized_in: phase-3
+  criticality:
+  - security-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Governance: governance model.'
+- path: specs/governance/risk-classification.md
+  kind: file
+  owner: agent-4
+  created_in: phase-3
+  finalized_in: phase-3
+  criticality:
+  - security-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Governance: risk classification.'
+- path: specs/governance/approval-matrix.md
+  kind: file
+  owner: agent-4
+  created_in: phase-3
+  finalized_in: phase-3
+  criticality:
+  - security-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Governance: approval matrix.'
+- path: specs/governance/exception-management.md
+  kind: file
+  owner: agent-4
+  created_in: phase-3
+  finalized_in: phase-3
+  criticality:
+  - security-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Governance: exception management.'
+- path: specs/governance/policies
+  kind: directory
+  owner: agent-4
+  created_in: bootstrap
+  finalized_in: phase-3
+  criticality:
+  - security-critical
+  reviewers:
+  - agent-9
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-4
+    final_phase: phase-3
+  description: Skeleton directory (.gitkeep only) for POL- and RULE- policy-as-code and test vectors.
+- path: specs/security
+  kind: directory
+  owner: agent-4
+  created_in: bootstrap
+  finalized_in: phase-4
+  criticality:
+  - security-critical
+  reviewers:
+  - agent-9
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-4
+    final_phase: phase-4
+  description: Skeleton directory (.gitkeep only) for security specifications.
+- path: specs/security/security-requirements.md
+  kind: file
+  owner: agent-4
+  created_in: phase-4
+  finalized_in: phase-4
+  criticality:
+  - security-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Security: security requirements.'
+- path: specs/security/threat-model.md
+  kind: file
+  owner: agent-4
+  created_in: phase-4
+  finalized_in: phase-4
+  criticality:
+  - security-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Security: threat model.'
+- path: specs/security/supply-chain-security.md
+  kind: file
+  owner: agent-4
+  created_in: phase-4
+  finalized_in: phase-4
+  criticality:
+  - security-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Security: supply chain security.'
+- path: specs/security/audit-and-retention.md
+  kind: file
+  owner: agent-4
+  created_in: phase-4
+  finalized_in: phase-4
+  criticality:
+  - security-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Security: audit and retention.'
+- path: specs/data/versioning-strategy.md
+  kind: file
+  owner: agent-5
+  created_in: bootstrap
+  finalized_in: phase-3
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-6
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: Data and schema versioning; initial bootstrap content, expanded in Phase 3.
+- path: specs/data/data-model.md
+  kind: file
+  owner: agent-5
+  created_in: phase-3
+  finalized_in: phase-3
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-6
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Data: data model.'
+- path: specs/data/event-contracts.md
+  kind: file
+  owner: agent-5
+  created_in: phase-3
+  finalized_in: phase-3
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-6
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Data: event contracts.'
+- path: specs/data/source-of-truth.md
+  kind: file
+  owner: agent-5
+  created_in: phase-3
+  finalized_in: phase-3
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-6
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Data: source of truth.'
+- path: specs/data/request-state-model.md
+  kind: file
+  owner: agent-5
+  created_in: phase-3
+  finalized_in: phase-3
+  criticality:
+  - architecture-critical
+  - security-critical
+  reviewers:
+  - agent-6
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Data: request state model.'
+- path: specs/data/schemas
+  kind: directory
+  owner: agent-5
+  created_in: bootstrap
+  finalized_in: phase-3
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-6
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: JSON Schemas; product schemas are added in Phase 3.
+- path: specs/data/schemas/fixtures
+  kind: directory
+  owner: agent-5
+  created_in: bootstrap
+  finalized_in: phase-3
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-6
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: Valid and invalid fixtures with sidecar expectations.
+- path: specs/data/schemas/checkpoint-record.schema.json
+  kind: file
+  owner: agent-5
+  created_in: bootstrap
+  finalized_in: phase-3
+  criticality:
+  - process-critical
+  - security-critical
+  reviewers:
+  - agent-6
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: Checkpoint record schema (required by v5).
+- path: specs/data/schemas/evidence-manifest.schema.json
+  kind: file
+  owner: agent-5
+  created_in: bootstrap
+  finalized_in: phase-3
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-6
+  status: draft
+  controlling_approval: null
+  proposed_addition: false
+  description: Evidence manifest schema (required by v5).
+- path: specs/data/schemas/evidence-record.schema.json
+  kind: file
+  owner: agent-5
+  created_in: bootstrap
+  finalized_in: phase-3
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-6
+  status: draft
+  controlling_approval: null
+  proposed_addition: true
+  description: evidence-record schema (PROPOSED in CLM-300).
+- path: specs/data/schemas/program-status.schema.json
+  kind: file
+  owner: agent-5
+  created_in: bootstrap
+  finalized_in: phase-3
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-6
+  status: draft
+  controlling_approval: null
+  proposed_addition: true
+  description: program-status schema (PROPOSED in CLM-300).
+- path: specs/data/schemas/artifact-registry.schema.json
+  kind: file
+  owner: agent-5
+  created_in: bootstrap
+  finalized_in: phase-3
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-6
+  status: draft
+  controlling_approval: null
+  proposed_addition: true
+  description: artifact-registry schema (PROPOSED in CLM-300).
+- path: specs/data/schemas/id-registry.schema.json
+  kind: file
+  owner: agent-5
+  created_in: bootstrap
+  finalized_in: phase-3
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-6
+  status: draft
+  controlling_approval: null
+  proposed_addition: true
+  description: id-registry schema (PROPOSED in CLM-300).
+- path: specs/data/schemas/claim-register.schema.json
+  kind: file
+  owner: agent-5
+  created_in: bootstrap
+  finalized_in: phase-3
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-6
+  status: draft
+  controlling_approval: null
+  proposed_addition: true
+  description: claim-register schema (PROPOSED in CLM-300).
+- path: specs/workflows
+  kind: directory
+  owner: agent-6
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - architecture-critical
+  - security-critical
+  reviewers:
+  - agent-4
+  - agent-7
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-6
+    final_phase: phase-5
+  description: Skeleton directory (.gitkeep only) for the fourteen workflow specifications.
+- path: specs/workflows/request-lifecycle.md
+  kind: file
+  owner: agent-6
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-4
+  - agent-7
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  workflow:
+    role: shared-lifecycle
+    name: Shared request lifecycle
+  description: 'Workflow specification: Shared request lifecycle.'
+- path: specs/workflows/new-action-request.md
+  kind: file
+  owner: agent-6
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-4
+  - agent-7
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  workflow:
+    role: required-workflow
+    name: New action request
+  description: 'Workflow specification: New action request.'
+- path: specs/workflows/external-action-request.md
+  kind: file
+  owner: agent-6
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-4
+  - agent-7
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  workflow:
+    role: required-workflow
+    name: External action request
+  description: 'Workflow specification: External action request.'
+- path: specs/workflows/action-improvement-request.md
+  kind: file
+  owner: agent-6
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-4
+  - agent-7
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  workflow:
+    role: required-workflow
+    name: Action improvement request
+  description: 'Workflow specification: Action improvement request.'
+- path: specs/workflows/validation-workflow.md
+  kind: file
+  owner: agent-6
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - architecture-critical
+  - security-critical
+  reviewers:
+  - agent-4
+  - agent-7
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  workflow:
+    role: required-workflow
+    name: Metadata validation
+  description: 'Workflow specification: Metadata validation.'
+- path: specs/workflows/security-assessment.md
+  kind: file
+  owner: agent-6
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - architecture-critical
+  - security-critical
+  reviewers:
+  - agent-4
+  - agent-7
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  workflow:
+    role: required-workflow
+    name: Security assessment
+  description: 'Workflow specification: Security assessment.'
+- path: specs/workflows/risk-classification.md
+  kind: file
+  owner: agent-6
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - architecture-critical
+  - security-critical
+  reviewers:
+  - agent-4
+  - agent-7
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  workflow:
+    role: required-workflow
+    name: Risk classification
+  description: 'Workflow specification: Risk classification.'
+- path: specs/workflows/approval-workflow.md
+  kind: file
+  owner: agent-6
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - architecture-critical
+  - security-critical
+  reviewers:
+  - agent-4
+  - agent-7
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  workflow:
+    role: required-workflow
+    name: Delegated approval
+  description: 'Workflow specification: Delegated approval.'
+- path: specs/workflows/publishing-workflow.md
+  kind: file
+  owner: agent-6
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - architecture-critical
+  - security-critical
+  reviewers:
+  - agent-4
+  - agent-7
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  workflow:
+    role: required-workflow
+    name: Controlled publishing
+  description: 'Workflow specification: Controlled publishing.'
+- path: specs/workflows/catalog-synchronization.md
+  kind: file
+  owner: agent-6
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-4
+  - agent-7
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  workflow:
+    role: required-workflow
+    name: Catalog synchronization
+  description: 'Workflow specification: Catalog synchronization.'
+- path: specs/workflows/reconciliation-workflow.md
+  kind: file
+  owner: agent-6
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - architecture-critical
+  - security-critical
+  reviewers:
+  - agent-4
+  - agent-7
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  workflow:
+    role: required-workflow
+    name: Organization reconciliation
+  description: 'Workflow specification: Organization reconciliation.'
+- path: specs/workflows/upstream-monitoring.md
+  kind: file
+  owner: agent-6
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-4
+  - agent-7
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  workflow:
+    role: required-workflow
+    name: Upstream update monitoring
+  description: 'Workflow specification: Upstream update monitoring.'
+- path: specs/workflows/deprecation-workflow.md
+  kind: file
+  owner: agent-6
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - architecture-critical
+  reviewers:
+  - agent-4
+  - agent-7
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  workflow:
+    role: required-workflow
+    name: Deprecation and retirement
+  description: 'Workflow specification: Deprecation and retirement.'
+- path: specs/workflows/exception-management.md
+  kind: file
+  owner: agent-6
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - architecture-critical
+  - security-critical
+  reviewers:
+  - agent-4
+  - agent-7
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  workflow:
+    role: required-workflow
+    name: Exception management
+  description: 'Workflow specification: Exception management.'
+- path: specs/testing
+  kind: directory
+  owner: agent-7
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-2
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-7
+    final_phase: phase-5
+  description: Skeleton directory (.gitkeep only) for testing specifications.
+- path: specs/testing/test-strategy.md
+  kind: file
+  owner: agent-7
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-2
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Testing: test strategy.'
+- path: specs/testing/acceptance-tests.md
+  kind: file
+  owner: agent-7
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-2
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Testing: acceptance tests.'
+- path: specs/testing/security-tests.md
+  kind: file
+  owner: agent-7
+  contributors:
+  - agent-4
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - security-critical
+  reviewers:
+  - agent-2
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Testing: security tests.'
+- path: specs/testing/scale-tests.md
+  kind: file
+  owner: agent-7
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-2
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Testing: scale tests.'
+- path: specs/testing/resilience-tests.md
+  kind: file
+  owner: agent-7
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-2
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Testing: resilience tests.'
+- path: specs/testing/release-gates.md
+  kind: file
+  owner: agent-7
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-2
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Testing: release gates.'
+- path: specs/developer-experience
+  kind: directory
+  owner: agent-8
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-8
+    final_phase: phase-5
+  description: Skeleton directory (.gitkeep only) for developer-experience specifications.
+- path: specs/developer-experience/contribution-experience.md
+  kind: file
+  owner: agent-8
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Developer experience: contribution experience.'
+- path: specs/developer-experience/issue-forms.md
+  kind: file
+  owner: agent-8
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Developer experience: issue forms.'
+- path: specs/developer-experience/pull-request-templates.md
+  kind: file
+  owner: agent-8
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Developer experience: pull request templates.'
+- path: specs/developer-experience/documentation-standards.md
+  kind: file
+  owner: agent-8
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Developer experience: documentation standards.'
+- path: specs/developer-experience/onboarding.md
+  kind: file
+  owner: agent-8
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: 'Developer experience: onboarding.'
+- path: specs/traceability
+  kind: directory
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-6
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-9
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-2
+    final_phase: phase-6
+  description: Skeleton directory (.gitkeep only) for the requirements traceability matrix.
+- path: specs/traceability/requirements-traceability-matrix.md
+  kind: file
+  owner: agent-2
+  created_in: phase-6
+  finalized_in: phase-7
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: Bidirectional traceability; implementation links stay PLANNED.
+- path: specs/production-readiness-prerequisites.md
+  kind: file
+  owner: agent-2
+  created_in: phase-6
+  finalized_in: phase-7
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: Production readiness prerequisites.
+- path: specs/REVIEW.md
+  kind: file
+  owner: agent-2
+  created_in: phase-7
+  finalized_in: phase-7
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: Cross-agent review report.
+- path: specs/readiness-report.md
+  kind: file
+  owner: agent-2
+  created_in: phase-7
+  finalized_in: phase-7
+  criticality:
+  - process-critical
+  reviewers:
+  - agent-9
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: Readiness recommendation with SPEC-GO or NO-GO.
+- path: specs/independent-review.md
+  kind: file
+  owner: agent-9
+  created_in: phase-7
+  finalized_in: phase-7
+  criticality:
+  - architecture-critical
+  - security-critical
+  reviewers:
+  - human-project-owner
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: Independent review by a fresh session plus a different model family or a human.
+- path: implementation/backlog
+  kind: directory
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-6
+  criticality:
+  - standard
+  reviewers:
+  - agent-9
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-2
+    final_phase: phase-6
+  description: Skeleton directory (.gitkeep only) for implementation backlog.
+- path: implementation/plans
+  kind: directory
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-6
+  criticality:
+  - standard
+  reviewers:
+  - agent-7
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-2
+    final_phase: phase-6
+  description: Skeleton directory (.gitkeep only) for implementation plans.
+- path: implementation/status
+  kind: directory
+  owner: agent-2
+  created_in: bootstrap
+  finalized_in: phase-6
+  criticality:
+  - standard
+  reviewers:
+  - agent-7
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-2
+    final_phase: phase-6
+  description: Skeleton directory (.gitkeep only) for implementation status.
+- path: templates/actions
+  kind: directory
+  owner: agent-8
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-8
+    final_phase: phase-5
+  description: Skeleton directory (.gitkeep only) for non-executable actions templates.
+- path: templates/workflows
+  kind: directory
+  owner: agent-8
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-8
+    final_phase: phase-5
+  description: Skeleton directory (.gitkeep only) for non-executable workflows templates.
+- path: templates/issues
+  kind: directory
+  owner: agent-8
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-8
+    final_phase: phase-5
+  description: Skeleton directory (.gitkeep only) for non-executable issues templates.
+- path: templates/pull-requests
+  kind: directory
+  owner: agent-8
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-8
+    final_phase: phase-5
+  description: Skeleton directory (.gitkeep only) for non-executable pull-requests templates.
+- path: .github/ISSUE_TEMPLATE
+  kind: directory
+  owner: agent-8
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-8
+    final_phase: phase-5
+  description: Skeleton directory (.gitkeep only) for issue form templates.
+- path: .github/PULL_REQUEST_TEMPLATE.md
+  kind: file
+  owner: agent-8
+  created_in: phase-5
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: planned
+  controlling_approval: null
+  proposed_addition: false
+  description: Pull request template.
+- path: .github/workflows
+  kind: directory
+  owner: agent-7
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - security-critical
+  reviewers:
+  - agent-2
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-7
+    final_phase: phase-5
+  description: Skeleton directory (.gitkeep only) for specification-validation CI only, never production Actions.
+- path: docs/developer-guide
+  kind: directory
+  owner: agent-8
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-8
+    final_phase: phase-5
+  description: Skeleton directory (.gitkeep only) for the developer guide skeleton.
+- path: docs/administrator-guide
+  kind: directory
+  owner: agent-8
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-8
+    final_phase: phase-5
+  description: Skeleton directory (.gitkeep only) for the administrator guide skeleton.
+- path: docs/operations-guide
+  kind: directory
+  owner: agent-8
+  created_in: bootstrap
+  finalized_in: phase-5
+  criticality:
+  - standard
+  reviewers:
+  - agent-1
+  status: placeholder
+  controlling_approval: null
+  proposed_addition: false
+  placeholder:
+    final_owner: agent-8
+    final_phase: phase-5
+  description: Skeleton directory (.gitkeep only) for the operations guide skeleton.

@@ -1,0 +1,17 @@
+schema_version: 1
+record_type: id-registry
+minimum_digits: 3
+prefixes:
+  - prefix: OQ
+    meaning: Open question
+    proposed_addition: false
+ranges:
+  - prefix: OQ
+    start: 0
+    end: 99
+    owner: agent-2
+    purpose: Solution Architect open questions
+reserved:
+  - id: EPIC-001
+    reason: Required by the master prompt
+    define_in: phase-6

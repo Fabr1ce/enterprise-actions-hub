@@ -1,0 +1,57 @@
+id: MANIFEST-BOOTSTRAP
+schema_version: 1
+record_type: evidence-manifest
+stage: bootstrap
+candidate_commit: null
+inputs_tree_digest: sha256:da75823b0ad3609145e01be830d50051a60eac5e98ecc7595544fd67312d38ed
+consolidated_by: agent-7
+created_at: '2026-12-18T06:28:53Z'
+coverage:
+  description: 'Bootstrap process artifacts: standing rules, registries, claim register, program status, schemas and fixtures, toolchain, validation tooling, skeleton placeholders.'
+  artifacts:
+  - AGENTS.md
+  - specs
+  - tools
+  - README.md
+  - CONTRIBUTING.md
+required_checks:
+- check: validator-unit-tests
+  status: pass
+  evid_refs:
+  - EVID-001
+- check: schema-metaschema
+  status: pass
+  evid_refs:
+  - EVID-002
+- check: schema-fixtures
+  status: pass
+  evid_refs:
+  - EVID-003
+- check: internal-links
+  status: pass
+  evid_refs:
+  - EVID-004
+- check: consistency
+  status: pass
+  evid_refs:
+  - EVID-005
+- check: mermaid
+  status: not-applicable
+  evid_refs: []
+  reason: No Mermaid diagrams exist at bootstrap.
+evid_refs:
+- EVID-001
+- EVID-002
+- EVID-003
+- EVID-004
+- EVID-005
+aggregate_result: pass-with-gaps
+gaps:
+- check: mermaid
+  status: not-applicable
+  reason: No Mermaid diagrams exist at bootstrap.
+  blocking: false
+reviewer:
+  role: agent-7
+  independent: false
+  note: Assembled in the authoring session by the Agent 7 role. Not an independent review.

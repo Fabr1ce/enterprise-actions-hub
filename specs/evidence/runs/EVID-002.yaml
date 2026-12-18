@@ -1,0 +1,22 @@
+id: EVID-002
+schema_version: 1
+record_type: evidence-record
+stage: bootstrap
+check: schema-metaschema
+tool:
+  name: check-jsonschema
+  version: check-jsonschema, version 0.38.2
+command: .venv/bin/check-jsonschema --check-metaschema {schemas}
+inputs:
+  tree_digest: sha256:da75823b0ad3609145e01be830d50051a60eac5e98ecc7595544fd67312d38ed
+  paths:
+  - specs/data/schemas
+artifact_refs:
+- specs/data/schemas
+requirement_refs: []
+started_at: '2026-12-18T06:28:15Z'
+finished_at: '2026-12-18T06:28:20Z'
+result: pass
+exit_code: 0
+output_digest: sha256:6e03843105fcecad274e749986a5c904a825ffd0ac6ce3ca0126fb632b154db8
+output_location: specs/evidence/outputs/EVID-002.txt

@@ -1,0 +1,23 @@
+id: EVID-002
+schema_version: 1
+record_type: evidence-record
+stage: bootstrap
+check: schema-fixtures
+tool:
+  name: tools/validate/schema_fixtures.py
+  version: "jsonschema 4.26.0"
+command: ".venv/bin/python -m validate.schema_fixtures specs/data/schemas"
+inputs:
+  tree_digest: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  paths:
+    - specs/data/schemas
+artifact_refs:
+  - specs/data/schemas
+requirement_refs: []
+started_at: "2026-12-14T00:00:00Z"
+finished_at: "2026-12-14T00:00:01Z"
+result: blocked
+exit_code: 0
+output_digest: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+output_location: specs/evidence/outputs/EVID-002.txt
+blocked_reason: "Tool could not be installed in the sandbox."

@@ -1,0 +1,15 @@
+schema_version: 1
+record_type: artifact-registry
+entries:
+  - path: README.md
+    kind: file
+    owner: agent-8
+    created_in: bootstrap
+    finalized_in: phase-5
+    criticality: [standard]
+    reviewers: [agent-1]
+    status: placeholder
+    controlling_approval: null
+    proposed_addition: false
+
+    description: "Root readme"

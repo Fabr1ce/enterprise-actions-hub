@@ -1,0 +1,6 @@
+# Local tooling and scratch (never committed)
+.scratch/
+.venv/
+node_modules/
+__pycache__/
+*.pyc

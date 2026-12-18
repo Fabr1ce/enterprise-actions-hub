@@ -1,0 +1,34 @@
+PASS artifact-registry.schema.json schema draft 2020-12, $id present, metaschema ok
+PASS artifact-registry.schema.json valid/placeholder.yaml
+PASS artifact-registry.schema.json invalid/bad-owner.yaml failed as expected at ('/entries/0/owner', 'pattern')
+PASS artifact-registry.schema.json invalid/placeholder-without-final-owner.yaml failed as expected at ('/entries/0', 'required')
+PASS checkpoint-record.schema.json schema draft 2020-12, $id present, metaschema ok
+PASS checkpoint-record.schema.json valid/approved-with-conditions.yaml
+PASS checkpoint-record.schema.json valid/approved.yaml
+PASS checkpoint-record.schema.json invalid/agent-decision.yaml failed as expected at ('/decision', 'enum')
+PASS checkpoint-record.schema.json invalid/conditions-missing.yaml failed as expected at ('/conditions', 'minItems')
+PASS checkpoint-record.schema.json invalid/excerpt-too-long.yaml failed as expected at ('/approval_message/excerpt', 'maxLength')
+PASS claim-register.schema.json schema draft 2020-12, $id present, metaschema ok
+PASS claim-register.schema.json valid/given.yaml
+PASS claim-register.schema.json valid/verified.yaml
+PASS claim-register.schema.json invalid/approved-as-epistemic.yaml failed as expected at ('/claims/0/epistemic_state', 'enum')
+PASS claim-register.schema.json invalid/given-without-source.yaml failed as expected at ('/claims/0/sources', 'minItems')
+PASS claim-register.schema.json invalid/verified-without-date.yaml failed as expected at ('/claims/0', 'required')
+PASS evidence-manifest.schema.json schema draft 2020-12, $id present, metaschema ok
+PASS evidence-manifest.schema.json valid/bootstrap.yaml
+PASS evidence-manifest.schema.json invalid/bad-aggregate.yaml failed as expected at ('/aggregate_result', 'enum')
+PASS evidence-manifest.schema.json invalid/evid-id.yaml failed as expected at ('/id', 'pattern')
+PASS evidence-record.schema.json schema draft 2020-12, $id present, metaschema ok
+PASS evidence-record.schema.json valid/blocked-with-reason.yaml
+PASS evidence-record.schema.json valid/pass.yaml
+PASS evidence-record.schema.json invalid/bad-id.yaml failed as expected at ('/id', 'pattern')
+PASS evidence-record.schema.json invalid/bad-result.yaml failed as expected at ('/result', 'enum')
+PASS evidence-record.schema.json invalid/blocked-without-reason.yaml failed as expected at ('', 'required')
+PASS id-registry.schema.json schema draft 2020-12, $id present, metaschema ok
+PASS id-registry.schema.json valid/basic.yaml
+PASS id-registry.schema.json invalid/zero-start.yaml failed as expected at ('/ranges/0/start', 'minimum')
+PASS program-status.schema.json schema draft 2020-12, $id present, metaschema ok
+PASS program-status.schema.json valid/awaiting-checkpoint.yaml
+PASS program-status.schema.json invalid/authorized-without-sha.yaml failed as expected at ('/implementation_authorization/authorized_sha', 'type')
+PASS program-status.schema.json invalid/bad-readiness.yaml failed as expected at ('/final_readiness', 'enum')
+summary: 33 passed, 0 failed

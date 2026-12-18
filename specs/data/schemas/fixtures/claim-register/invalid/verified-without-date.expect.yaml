@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:claim-register:1"
+json_pointer: "/claims/0"
+keyword: "required"
+rationale: "A VERIFIED claim must record when it was validated."

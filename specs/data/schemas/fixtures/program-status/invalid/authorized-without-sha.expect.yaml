@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:program-status:1"
+json_pointer: "/implementation_authorization/authorized_sha"
+keyword: "type"
+rationale: "Implementation authorization must name an exact commit SHA."

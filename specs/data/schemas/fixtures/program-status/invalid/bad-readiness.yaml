@@ -1,0 +1,22 @@
+schema_version: 1
+record_type: program-status
+program: enterprise-actions-hub-specification
+updated_at: "2026-12-14T00:00:00Z"
+current_stage: phase-0
+stage_state: awaiting-checkpoint
+latest_candidate_commit: null
+latest_approved_commit: null
+approval_lineage: []
+blockers: [OQ-001]
+active_changes: []
+next_permitted_action:
+  action: human-checkpoint-decision
+  stage: phase-0
+  description: "Human project owner decides the Phase 0 checkpoint."
+final_readiness: GO
+implementation_authorization:
+  authorized: false
+  authorized_sha: null
+  repositories: []
+  record: null
+human_decisions: [CLM-001]

@@ -1,0 +1,31 @@
+id: EVID-010
+schema_version: 1
+record_type: evidence-manifest
+stage: bootstrap
+candidate_commit: null
+inputs_tree_digest: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+consolidated_by: agent-7
+created_at: "2026-12-14T00:00:00Z"
+coverage:
+  description: "Bootstrap process artifacts"
+  artifacts:
+    - specs/data/schemas
+required_checks:
+  - check: schema-fixtures
+    status: pass
+    evid_refs: [EVID-001]
+  - check: mermaid
+    status: not-applicable
+    evid_refs: []
+    reason: "No diagrams exist yet."
+evid_refs: [EVID-001]
+aggregate_result: pass
+gaps:
+  - check: mermaid
+    status: not-applicable
+    reason: "No diagrams exist yet."
+    blocking: false
+reviewer:
+  role: agent-2
+  independent: false
+  note: "Same-session review; not independent."

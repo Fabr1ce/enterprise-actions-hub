@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eah:spec:schema:id-registry:1",
+  "title": "EAH identifier registry",
+  "description": "Prefixes, per-agent range allocations, and reserved identifiers (specs/id-registry.yaml). Agent 2 owns allocation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_type", "minimum_digits", "prefixes", "ranges", "reserved"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "record_type": { "const": "id-registry" },
+    "minimum_digits": { "const": 3 },
+    "prefixes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["prefix", "meaning", "proposed_addition"],
+        "properties": {
+          "prefix": { "type": "string", "pattern": "^[A-Z]{2,6}$" },
+          "meaning": { "type": "string", "minLength": 1 },
+          "proposed_addition": { "type": "boolean" }
+        }
+      }
+    },
+    "ranges": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["prefix", "start", "end", "owner", "purpose"],
+        "properties": {
+          "prefix": { "type": "string", "pattern": "^[A-Z]{2,6}$" },
+          "start": { "type": "integer", "minimum": 1 },
+          "end": { "type": "integer", "minimum": 1 },
+          "owner": { "type": "string", "pattern": "^agent-[1-9]$" },
+          "purpose": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "reserved": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "reason", "define_in"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z]{2,6}-[0-9]{3,}$" },
+          "reason": { "type": "string", "minLength": 1 },
+          "define_in": {
+            "enum": ["bootstrap", "phase-0", "phase-1", "phase-2", "phase-3", "phase-4", "phase-5", "phase-6", "phase-7", "phase-8", "phase-9"]
+          }
+        }
+      }
+    }
+  }
+}

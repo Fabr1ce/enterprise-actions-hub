@@ -1,0 +1,22 @@
+id: EVID-004
+schema_version: 1
+record_type: evidence-record
+stage: bootstrap
+check: internal-links
+tool:
+  name: lychee
+  version: lychee 0.24.2
+command: .venv/bin/lychee --offline --include-fragments --no-progress {markdown}
+inputs:
+  tree_digest: sha256:da75823b0ad3609145e01be830d50051a60eac5e98ecc7595544fd67312d38ed
+  paths:
+  - '**/*.md'
+artifact_refs:
+- '**/*.md'
+requirement_refs: []
+started_at: '2026-12-18T06:28:33Z'
+finished_at: '2026-12-18T06:28:33Z'
+result: pass
+exit_code: 0
+output_digest: sha256:4fe893a3d842c698bec7da74efb2567136baaeda0bcd6c9a9511d7ea7d9b14a8
+output_location: specs/evidence/outputs/EVID-004.txt

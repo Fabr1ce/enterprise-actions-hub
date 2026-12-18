@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:evidence-manifest:1"
+json_pointer: "/id"
+keyword: "pattern"
+rationale: "An aggregate manifest must not reuse the EVID identifier space."

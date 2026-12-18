@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:claim-register:1"
+json_pointer: "/claims/0/sources"
+keyword: "minItems"
+rationale: "A GIVEN claim must cite the human instruction that supplied it."

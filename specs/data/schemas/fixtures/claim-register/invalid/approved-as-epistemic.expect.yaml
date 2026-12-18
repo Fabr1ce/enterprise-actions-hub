@@ -1,0 +1,4 @@
+schema_id: "urn:eah:spec:schema:claim-register:1"
+json_pointer: "/claims/0/epistemic_state"
+keyword: "enum"
+rationale: "APPROVED is a decision status, never an epistemic state."

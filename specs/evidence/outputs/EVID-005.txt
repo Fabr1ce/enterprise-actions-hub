@@ -1,0 +1,12 @@
+PASS records
+PASS registry
+PASS ids
+PASS claims
+PASS evidence
+PASS gates
+PASS agents-md
+PASS workflows
+PASS secrets
+N/A  permission-mapping
+     - App permission matrix is created in Phase 2
+summary: 10 not failing, 0 failing
