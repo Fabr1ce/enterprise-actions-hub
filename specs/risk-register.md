@@ -3,6 +3,7 @@
 - Owner: agent-2 (consolidates RISK- entries from every agent)
 - Reviewer: agent-9
 - Stage: seeded at bootstrap, extended in Phase 0, consolidated in Phase 6
+- Status: candidate for the Phase 0 checkpoint
 
 Each entry lists owner, likelihood and impact (qualitative and PROPOSED until a scoring method is approved), mitigation, and status. Numeric targets are never invented.
 
@@ -38,4 +39,38 @@ Each entry lists owner, likelihood and impact (qualitative and PROPOSED until a 
 - Description: The agent sandbox lacks the kernel features Chrome's sandbox needs, so `mermaid_check.py` passes `--no-sandbox`.
 - Likelihood: low. Impact: low, because only first-party diagram text from this repository is rendered.
 - Mitigation: Render only tracked diagrams. Never render untrusted input. Move rendering to an isolated runner when spec-validation CI is designed in Phase 5.
+- Status: open, non-blocking (proposed)
+
+## Phase 0 risks
+
+### RISK-003: Reference practices copied into EAH unreviewed
+
+- Owner: agent-2
+- Description: The reference repository (CLM-012, CLM-200) uses a PAT secret, `GITHUB_TOKEN` write publishing, and audit-only egress. Copying its workflows would bring these patterns into EAH.
+- Likelihood: medium. Impact: high (credential exposure, ungoverned publishing).
+- Mitigation: Replace the reference (CLM-013) and reuse only the patterns listed in discovery report section 2.4. Any reused code goes through Phase 4 review.
+- Status: open, non-blocking (proposed)
+
+### RISK-100: Organization-level reconciliation needs broad permissions at scale
+
+- Owner: agent-3
+- Description: If OQ-100 resolves to option A or D, the Enterprise Policy Controller App needs Organization "Administration" write in 200 or more organizations (CLM-101). That is a broad permission, and its compromise would affect every organization.
+- Likelihood: low. Impact: critical.
+- Mitigation (PROPOSED for Phase 2 and Phase 4): key isolation in a protected environment, short-lived installation tokens, bounded concurrency, per-organization change logs, drift-only mode until approval, and a separate App that is never used for publishing.
+- Status: open, blocking until OQ-100 is decided (proposed)
+
+### RISK-101: Conclusions drawn from absence in documentation
+
+- Owner: agent-3
+- Description: CLM-101 rests on endpoints not being listed in the official references. Documentation can lag the product.
+- Likelihood: low to medium. Impact: medium (an option might be rejected unnecessarily, or appear wrongly available).
+- Mitigation: Confirm against a real enterprise or with GitHub support before Phase 2 makes the decision normative. Re-retrieve the docs and compare digests at each checkpoint.
+- Status: open, non-blocking (proposed)
+
+### RISK-502: Documentation evidence ages
+
+- Owner: agent-7
+- Description: Platform claims cite documentation retrieved on 2026-12-18. GitHub changes features and API versions over time.
+- Likelihood: high over the program's duration. Impact: medium.
+- Mitigation: Record digests (done). Re-retrieve cited pages before the Phase 2 and Phase 5 checkpoints and flag any claim whose digest changed.
 - Status: open, non-blocking (proposed)

@@ -92,3 +92,273 @@ claims:
     blocking: {proposed: false, rationale: "These are the v5 section 8 defaults with no replacement. The pins can change later through the toolchain update procedure.", human_decision: null}
     sources: []
     related_ids: [RISK-500, RISK-501]
+  # ---------------------------------------------------------------- Phase 0 (agent-2)
+  - id: CLM-008
+    statement: "The reference repository gh-actions-governance/actions-marketplace was inspected at commit 6d4decba573290fc8da4b4e4efc3b4e42fcbbb88, retrieved 2026-12-18T06:34:36Z. It has 35 tracked files and is MIT licensed (Copyright (c) 2021 Rob Bos)."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence.", human_decision: null}
+    sources:
+      - {kind: repository, ref: "https://github.com/gh-actions-governance/actions-marketplace/blob/6d4decba573290fc8da4b4e4efc3b4e42fcbbb88/LICENSE", retrieved_at: "2026-12-18T06:34:36Z", version: "6d4decba573290fc8da4b4e4efc3b4e42fcbbb88", digest: "sha256:19cdc1a0368104cc106d9a7fcacce4520ee7c45249d59e0abff69bb9513467d7"}
+    verified_at: "2026-12-18T06:34:36Z"
+    related_ids: []
+  - id: CLM-009
+    statement: "H1 is confirmed: the reference collects data for one owner only. get-action-data.yml line 32 passes user: github.repository_owner, and README.md line 4 says it checks the repositories of the organization it sits in."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence.", human_decision: null}
+    sources:
+      - {kind: repository, ref: "https://github.com/gh-actions-governance/actions-marketplace/blob/6d4decba573290fc8da4b4e4efc3b4e42fcbbb88/.github/workflows/get-action-data.yml#L32", retrieved_at: "2026-12-18T06:34:36Z", version: "6d4decba573290fc8da4b4e4efc3b4e42fcbbb88", digest: "sha256:fe63d21a0d369b659ec5583e08c6b4dd564f0ee9f1dea897d5af4cae7e312609"}
+      - {kind: repository, ref: "https://github.com/gh-actions-governance/actions-marketplace/blob/6d4decba573290fc8da4b4e4efc3b4e42fcbbb88/README.md#L4", retrieved_at: "2026-12-18T06:34:36Z", version: "6d4decba573290fc8da4b4e4efc3b4e42fcbbb88", digest: "sha256:445aea7777790355acab90e135a3e86b9b2e8eccfb8b030789922e8c2fba215d"}
+    verified_at: "2026-12-18T06:34:36Z"
+    related_ids: []
+  - id: CLM-010
+    statement: "H2 is confirmed for the documented and legacy behavior: README.md line 21 and src/updater.ps1 lines 26 and 60 discover only a root-level action.yml (line 59 is a todo for action.yaml). The active collector is delegated to devops-actions/load-available-actions@d52c1eddcfbb3a1971dcdbf9eb7dff7dde22cab2 (get-action-data.yml lines 27 to 32). Its behavior was not inspected because it is outside the approved sources."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Confirmed as far as the approved sources allow. The remaining gap is OQ-006, which is non-blocking for Phase 1.", human_decision: null}
+    sources:
+      - {kind: repository, ref: "https://github.com/gh-actions-governance/actions-marketplace/blob/6d4decba573290fc8da4b4e4efc3b4e42fcbbb88/src/updater.ps1#L26-L60", retrieved_at: "2026-12-18T06:34:36Z", version: "6d4decba573290fc8da4b4e4efc3b4e42fcbbb88", digest: "sha256:c55376e48a82d1af69fd98cd23801deda8c594fc55c0adcd6520eee857809350"}
+      - {kind: repository, ref: "https://github.com/gh-actions-governance/actions-marketplace/blob/6d4decba573290fc8da4b4e4efc3b4e42fcbbb88/README.md#L21", retrieved_at: "2026-12-18T06:34:36Z", version: "6d4decba573290fc8da4b4e4efc3b4e42fcbbb88", digest: "sha256:445aea7777790355acab90e135a3e86b9b2e8eccfb8b030789922e8c2fba215d"}
+    verified_at: "2026-12-18T06:34:36Z"
+    related_ids: [OQ-006]
+  - id: CLM-011
+    statement: "H3 is refuted for collection and confirmed for presentation. AGENTS.md line 8 says collection covers reusable workflows, and get-action-data.yml line 45 counts .workflows. The catalog UI renders only json.actions (script.js lines 235 to 240), so it never shows reusable workflows."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence.", human_decision: null}
+    sources:
+      - {kind: repository, ref: "https://github.com/gh-actions-governance/actions-marketplace/blob/6d4decba573290fc8da4b4e4efc3b4e42fcbbb88/AGENTS.md#L8", retrieved_at: "2026-12-18T06:34:36Z", version: "6d4decba573290fc8da4b4e4efc3b4e42fcbbb88", digest: "sha256:6da83381a640662e148e0bda630f74348ec9896c4e4a1523c1beaaf7243ec6a8"}
+      - {kind: repository, ref: "https://github.com/gh-actions-governance/actions-marketplace/blob/6d4decba573290fc8da4b4e4efc3b4e42fcbbb88/script.js#L235-L240", retrieved_at: "2026-12-18T06:34:36Z", version: "6d4decba573290fc8da4b4e4efc3b4e42fcbbb88", digest: "sha256:fda776e3743087193a594f2db2fbb9957342becf1ff76c1864c290808dc723c7"}
+    verified_at: "2026-12-18T06:34:36Z"
+    related_ids: []
+  - id: CLM-012
+    statement: "The reference passes a PAT secret to the external collector (get-action-data.yml line 31) and publishes catalog data to gh-pages with GITHUB_TOKEN contents: write (line 64). new-issue.yml uses a PROJECT_TOKEN secret."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence.", human_decision: null}
+    sources:
+      - {kind: repository, ref: "https://github.com/gh-actions-governance/actions-marketplace/blob/6d4decba573290fc8da4b4e4efc3b4e42fcbbb88/.github/workflows/get-action-data.yml#L31-L64", retrieved_at: "2026-12-18T06:34:36Z", version: "6d4decba573290fc8da4b4e4efc3b4e42fcbbb88", digest: "sha256:fe63d21a0d369b659ec5583e08c6b4dd564f0ee9f1dea897d5af4cae7e312609"}
+      - {kind: repository, ref: "https://github.com/gh-actions-governance/actions-marketplace/blob/6d4decba573290fc8da4b4e4efc3b4e42fcbbb88/.github/workflows/new-issue.yml#L20", retrieved_at: "2026-12-18T06:34:36Z", version: "6d4decba573290fc8da4b4e4efc3b4e42fcbbb88", digest: "sha256:8c03a317247c7338e0c8d56e7ae7fc6c6ab61020c824810508f4f57294885439"}
+    verified_at: "2026-12-18T06:34:36Z"
+    related_ids: []
+  - id: CLM-013
+    statement: "PROPOSED disposition: replace the reference project. Do not migrate or coexist. Keep it only as a design reference for SHA pinning, split read and write jobs, the static JSON catalog with a pointer file, and visual UI tests. Record MIT attribution for any reused code."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/architecture/decisions]
+    epistemic_state: PROPOSED
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "The Phase 2 architecture ADR depends on this decision. It is not a Phase 1 prerequisite.", human_decision: null}
+    sources: []
+    related_ids: [RISK-003]
+  - id: CLM-014
+    statement: "PROPOSED boundary for 'Inside GitHub Enterprise': repositories, Actions, Pages, and App registrations are inside. No external webhook receiver in the initial design. Trusted jobs use GitHub-hosted runners. The truly tokenless sandbox is outside by definition. Audit storage is probably outside. Fallback catalog: an internal repository readable by all members if private Pages cannot reach every intended user."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: PROPOSED
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "The Phase 2 hosting boundaries and catalog access architecture depend on it.", human_decision: null}
+    sources: []
+    related_ids: [OQ-200, OQ-201, OQ-005]
+  - id: CLM-015
+    statement: "Whether the enterprise uses GHEC or GHES, and which GHES version, is unknown."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: OPEN
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "Every platform-dependent design (Pages access, immutable releases, rate limits, App permissions) stays conditional, and v5 makes the final verdict NO-GO while it is unknown.", human_decision: null}
+    sources: []
+    related_ids: [OQ-001]
+  - id: CLM-016
+    statement: "The organization inventory and structure are unknown, including whether the enterprise-platform and enterprise-actions organizations exist and who would own the App registrations."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: OPEN
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "Reconciliation scope and the installation strategy depend on it.", human_decision: null}
+    sources: []
+    related_ids: [OQ-002]
+  - id: CLM-017
+    statement: "The identity provider, SSO and SCIM setup, and whether the enterprise uses Enterprise Managed Users are unknown."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: OPEN
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "Catalog access and the approver identity source depend on it.", human_decision: null}
+    sources: []
+    related_ids: [OQ-003]
+  - id: CLM-018
+    statement: "Existing security tooling and runner standards are unknown."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: OPEN
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "The assessment design and runner placement depend on it.", human_decision: null}
+    sources: []
+    related_ids: [OQ-004]
+  - id: CLM-019
+    statement: "It is unknown who the intended catalog users are and whether all of them can get read access to the catalog source repository."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: OPEN
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "v5 requires catalog access to be validated before continuing and a fallback to be defined.", human_decision: null}
+    sources: []
+    related_ids: [OQ-005]
+  # ---------------------------------------------------------------- Phase 0 (agent-3)
+  - id: CLM-100
+    statement: "An enterprise-scope allowed-actions policy exists on GHEC and GHES 3.23: PUT /enterprises/{enterprise}/actions/permissions and PUT /enterprises/{enterprise}/actions/permissions/selected-actions. The latter requires the enterprise policy allowed_actions to be 'selected'. The docs say OAuth app tokens and classic PATs need the admin:enterprise scope."
+    owner: agent-3
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/github/app-permissions.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence.", human_decision: null}
+    sources:
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-cloud@latest/rest/actions/permissions#set-allowed-actions-and-reusable-workflows-for-an-enterprise", retrieved_at: "2026-12-18T06:53:59Z", product: "GHEC", version: "REST API 2026-03-10", digest: "sha256:a4fc8b800fee93b2491fa4237ce1d042a32f333d8f539b453094608e910edfeb"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/rest/actions/permissions#set-allowed-actions-and-reusable-workflows-for-an-enterprise", retrieved_at: "2026-12-18T06:54:00Z", product: "GHES", version: "3.23, REST API 2026-03-10", digest: "sha256:4299f48b05ac222b66b0c00c3b8052e40b25903b60d4ab3e0f3c338bbb7b437c"}
+    verified_at: "2026-12-18T06:54:00Z"
+    related_ids: []
+  - id: CLM-101
+    statement: "On GHEC and GHES 3.23, neither the list of endpoints available to GitHub App installation tokens nor the permissions reference includes /enterprises/{enterprise}/actions/permissions or its selected-actions endpoint, and no Enterprise App permission covers them. The organization-scope PUT /orgs/{org}/actions/permissions/selected-actions is available to GitHub App user and installation access tokens through the Organization 'Administration' permission (write). The mandated GitHub App identity therefore cannot set the enterprise-scope policy according to the documentation."
+    owner: agent-3
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/github/app-permissions.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence. The decision it forces is CLM-102.", human_decision: null}
+    sources:
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-cloud@latest/rest/authentication/endpoints-available-for-github-app-installation-access-tokens", retrieved_at: "2026-12-18T06:56:13Z", product: "GHEC", version: "REST API 2026-03-10", digest: "sha256:b9d85a33f144c3bd8077363623674027cf94903721ff3bad5418acd85e1cab9d"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-cloud@latest/rest/authentication/permissions-required-for-github-apps", retrieved_at: "2026-12-18T06:56:13Z", product: "GHEC", version: "REST API 2026-03-10", digest: "sha256:a322249a52a39024a42e87cb8e602fd7a8e1f0fbadd329944d8a33049f5dcc47"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/rest/authentication/endpoints-available-for-github-app-installation-access-tokens", retrieved_at: "2026-12-18T06:56:14Z", product: "GHES", version: "3.23", digest: "sha256:5f31379abd733cbd84fcf36df7c6cc5f3d1d750f9a0fa5d697a2571be87566bf"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/rest/authentication/permissions-required-for-github-apps", retrieved_at: "2026-12-18T06:56:14Z", product: "GHES", version: "3.23", digest: "sha256:a9077a4e2c8986f9dd05fe0e1f0bcaf52f287675785cebc208c6e6946777e4a8"}
+    verified_at: "2026-12-18T06:56:14Z"
+    related_ids: [RISK-101]
+  - id: CLM-102
+    statement: "The authentication path for the enterprise allowed-actions policy is undecided. The verified options are org-level App reconciliation, manual enterprise administration, an approved service-identity exception, or a hybrid of manual and org-level. None is selected."
+    owner: agent-3
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/github/app-architecture.md]
+    epistemic_state: OPEN
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "An unresolved privileged authentication path requires NO-GO, and the Phase 2 App architecture depends on the choice.", human_decision: null}
+    sources: []
+    related_ids: [OQ-100, RISK-100]
+  - id: CLM-103
+    statement: "On GHEC and GHES 3.19 to 3.23, GitHub Apps can use Enterprise permissions 'Enterprise Ruleset' (for example POST /enterprises/{enterprise}/rulesets) and 'Enterprise organization installations' (for example POST /enterprises/{enterprise}/apps/organizations/{org}/installations), with user and installation access tokens."
+    owner: agent-3
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/github/app-permissions.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence.", human_decision: null}
+    sources:
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-cloud@latest/rest/authentication/permissions-required-for-github-apps", retrieved_at: "2026-12-18T06:56:13Z", product: "GHEC", version: "REST API 2026-03-10", digest: "sha256:a322249a52a39024a42e87cb8e602fd7a8e1f0fbadd329944d8a33049f5dcc47"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/rest/authentication/permissions-required-for-github-apps", retrieved_at: "2026-12-18T06:56:14Z", product: "GHES", version: "3.23 (same sections found in 3.19 to 3.22)", digest: "sha256:a9077a4e2c8986f9dd05fe0e1f0bcaf52f287675785cebc208c6e6946777e4a8"}
+    verified_at: "2026-12-18T07:02:38Z"
+    related_ids: []
+  - id: CLM-104
+    statement: "On GHEC, a privately published Pages site is available only to people with read access to its source repository. Access control applies to project sites from private or internal repositories owned by the organization. With Enterprise Managed Users, Pages sites are always private."
+    owner: agent-3
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence.", human_decision: null}
+    sources:
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/about-privately-published-github-pages-sites", retrieved_at: "2026-12-18T07:08:53Z", product: "GHEC", version: "latest", digest: "sha256:65b5b3b389937cd7078f24c2dba97b45f84f126c50fe347eb56b5bae1cd36beb"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site", retrieved_at: "2026-12-18T06:58:14Z", product: "GHEC", version: "latest", digest: "sha256:4592697237b07fbda60c7b4800bfbfc0427062ef85eef2a2cad0c527990e25a1"}
+    verified_at: "2026-12-18T07:08:53Z"
+    related_ids: []
+  - id: CLM-105
+    statement: "The GHES 3.23 docs do not document per-site Pages visibility. The visibility page returns HTTP 404 for enterprise-server@3.23. If the enterprise uses GHES, catalog access control depends on instance-level settings that Phase 0 did not establish."
+    owner: agent-3
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: OPEN
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "Catalog access validation depends on it if the product is GHES. Becomes non-blocking if OQ-001 resolves to GHEC.", human_decision: null}
+    sources:
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site", retrieved_at: "2026-12-18T06:58:14Z", product: "GHES", version: "3.23 (HTTP 404)", digest: "sha256:f1de3259f29c45745d90a9a814d3cd44f14c13e3bf4c6d285469f7d644d8cfc2"}
+    related_ids: [OQ-101]
+  - id: CLM-106
+    statement: "Immutable releases (locked tag and assets, plus a release attestation) are documented for GHEC and for GHES 3.20 to 3.23. They are not documented for GHES 3.19."
+    owner: agent-3
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence.", human_decision: null}
+    sources:
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-cloud@latest/code-security/supply-chain-security/understanding-your-software-supply-chain/immutable-releases", retrieved_at: "2026-12-18T06:58:15Z", product: "GHEC", version: "latest", digest: "sha256:95d8bc30d4be313bb7c71242a0bb126a47e9f93d197d25e23ab62d6462343fd5"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/code-security/supply-chain-security/understanding-your-software-supply-chain/immutable-releases", retrieved_at: "2026-12-18T06:58:16Z", product: "GHES", version: "3.23 (also present for 3.20 to 3.22; HTTP 404 for 3.19)", digest: "sha256:8c7f9e6873f9082118e1b74d6ed20bf54ecc8dec2072bb4245ca74ca3d03ad73"}
+    verified_at: "2026-12-18T07:02:38Z"
+    related_ids: []
+  - id: CLM-107
+    statement: "REST rate limits on GHEC: GitHub App installations on a GHEC organization or enterprise get 15,000 requests per hour. GITHUB_TOKEN gets 15,000 requests per hour per repository for GHEC resources. Secondary limits include 900 points per minute per REST endpoint and content-creation limits. On GHES 3.23, rate limits are disabled by default and set by the site administrator, and secondary limits are documented."
+    owner: agent-3
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/github/api-limitations.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence.", human_decision: null}
+    sources:
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-cloud@latest/rest/using-the-rest-api/rate-limits-for-the-rest-api", retrieved_at: "2026-12-18T06:58:13Z", product: "GHEC", version: "REST API 2026-03-10", digest: "sha256:1c05224f83ba96cb04b2482774b7a9f26fa86364918c341daf9f9772f4e99def"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/rest/using-the-rest-api/rate-limits-for-the-rest-api", retrieved_at: "2026-12-18T06:58:14Z", product: "GHES", version: "3.23", digest: "sha256:744f1b70c226b46d91ac218d9508a4da6f831bde6115c4baea0e2108b763ee7d"}
+    verified_at: "2026-12-18T06:58:14Z"
+    related_ids: []
+  - id: CLM-108
+    statement: "The latest REST API version is 2026-03-10. Requests without X-GitHub-Api-Version default to 2022-11-28, which the GHES 3.23 docs list as supported until March 10, 2028."
+    owner: agent-3
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/github/api-limitations.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence.", human_decision: null}
+    sources:
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-cloud@latest/rest/about-the-rest-api/api-versions", retrieved_at: "2026-12-18T06:58:17Z", product: "GHEC", version: "REST API 2026-03-10", digest: "sha256:b2aaec6d5a1190fc0d286e1fa264d73e5983b13b086d882eabb7c6b642ab3a04"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/rest/about-the-rest-api/api-versions", retrieved_at: "2026-12-18T06:58:17Z", product: "GHES", version: "3.23", digest: "sha256:a3b91fbf093c590a4eba6fabaf1e22ec9a002cbd6bde43a9708c4d544a3d080b"}
+    verified_at: "2026-12-18T06:58:17Z"
+    related_ids: []
+  - id: CLM-109
+    statement: "At retrieval time, the GitHub Docs version list named GHES 3.19 to 3.23 as available, with 3.23 latest. Docs for 3.14 to 3.18 returned HTTP 403."
+    owner: agent-3
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence.", human_decision: null}
+    sources:
+      - {kind: official-documentation, ref: "https://docs.github.com/api/pagelist/versions", retrieved_at: "2026-12-18T07:02:38Z", product: "GitHub Docs", version: "ghesLatest 3.23", digest: "sha256:5be566b3e4d5314d34dd88627d5a8aff9a6e25a777a9fdef804038e64a4bf3f9"}
+    verified_at: "2026-12-18T07:02:38Z"
+    related_ids: []
+  # ---------------------------------------------------------------- Phase 0 (agent-4)
+  - id: CLM-200
+    statement: "Security observations from the reference, for Phase 4 only and not yet requirements: a long-lived PAT is passed to a third-party action; GITHUB_TOKEN contents: write publishes catalog data; harden-runner runs in audit mode, which does not block egress; every active uses: reference is pinned to a full commit SHA and Dependabot is configured."
+    owner: agent-4
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Input to Phase 4. Nothing in Phase 1 depends on it.", human_decision: null}
+    sources:
+      - {kind: repository, ref: "https://github.com/gh-actions-governance/actions-marketplace/blob/6d4decba573290fc8da4b4e4efc3b4e42fcbbb88/.github/workflows/get-action-data.yml", retrieved_at: "2026-12-18T06:34:36Z", version: "6d4decba573290fc8da4b4e4efc3b4e42fcbbb88", digest: "sha256:fe63d21a0d369b659ec5583e08c6b4dd564f0ee9f1dea897d5af4cae7e312609"}
+    verified_at: "2026-12-18T06:34:36Z"
+    related_ids: [RISK-003]
+  - id: CLM-201
+    statement: "It is unknown whether an isolated, truly tokenless dynamic-assessment sandbox with controlled egress is available."
+    owner: agent-4
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: OPEN
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "The security assessment scope depends on it. Without it, dynamic execution stays out of scope.", human_decision: null}
+    sources: []
+    related_ids: [OQ-200]
+  - id: CLM-202
+    statement: "Audit storage location and retention requirements are unknown."
+    owner: agent-4
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/security/audit-and-retention.md]
+    epistemic_state: OPEN
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "The audit architecture depends on it, and retention periods must not be invented.", human_decision: null}
+    sources: []
+    related_ids: [OQ-201]

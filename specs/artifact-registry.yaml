@@ -12,7 +12,7 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: Standing authoritative rules; changes need checkpoint approval.
@@ -57,7 +57,7 @@ entries:
   - process-critical
   reviewers:
   - agent-2
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: true
   description: Ignores local tooling and scratch space.
@@ -70,7 +70,7 @@ entries:
   - process-critical
   reviewers:
   - agent-2
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: true
   description: Pytest configuration for validator tests.
@@ -83,7 +83,7 @@ entries:
   - process-critical
   reviewers:
   - agent-2
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: true
   description: 'Validation tooling: pinned requirements, strict YAML loader, fixture runner, consistency checker, evidence writer, Mermaid lock file. Specification-validation tooling only, not production code.'
@@ -96,7 +96,7 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: Resume state and next permitted action.
@@ -109,7 +109,7 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: This registry.
@@ -122,7 +122,7 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: Identifier prefixes, ranges, reservations.
@@ -135,7 +135,7 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: true
   description: Structured claim register (location PROPOSED in CLM-006).
@@ -148,7 +148,7 @@ entries:
   - standard
   reviewers:
   - agent-1
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: Domain terms and abbreviations.
@@ -161,7 +161,7 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: OQ- and ASM- entries consolidated from all agents.
@@ -174,7 +174,7 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: RISK- entries consolidated from all agents.
@@ -187,7 +187,7 @@ entries:
   - process-critical
   reviewers:
   - agent-2
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: Pinned validation toolchain.
@@ -200,7 +200,7 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: One EVID run record per validation run.
@@ -213,7 +213,7 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: Captured output for each EVID run.
@@ -226,7 +226,7 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: Aggregate stage manifests (MANIFEST- identifiers).
@@ -246,22 +246,6 @@ entries:
     final_owner: agent-2
     final_phase: phase-7
   description: Skeleton directory (.gitkeep only) for human checkpoint records, written only after explicit human decisions.
-- path: specs/discovery
-  kind: directory
-  owner: agent-2
-  created_in: bootstrap
-  finalized_in: phase-0
-  criticality:
-  - standard
-  reviewers:
-  - agent-3
-  status: placeholder
-  controlling_approval: null
-  proposed_addition: false
-  placeholder:
-    final_owner: agent-2
-    final_phase: phase-0
-  description: Skeleton directory (.gitkeep only) for the discovery report.
 - path: specs/discovery/discovery-report.md
   kind: file
   owner: agent-2
@@ -275,7 +259,7 @@ entries:
   - architecture-critical
   reviewers:
   - agent-3
-  status: planned
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: Phase 0 discovery report.
@@ -792,7 +776,7 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: Data and schema versioning; initial bootstrap content, expanded in Phase 3.
@@ -858,7 +842,7 @@ entries:
   - architecture-critical
   reviewers:
   - agent-6
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: JSON Schemas; product schemas are added in Phase 3.
@@ -871,7 +855,7 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: Valid and invalid fixtures with sidecar expectations.
@@ -885,7 +869,7 @@ entries:
   - security-critical
   reviewers:
   - agent-6
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: Checkpoint record schema (required by v5).
@@ -898,7 +882,7 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: Evidence manifest schema (required by v5).
@@ -911,7 +895,7 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: true
   description: evidence-record schema (PROPOSED in CLM-300).
@@ -924,7 +908,7 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: true
   description: program-status schema (PROPOSED in CLM-300).
@@ -937,7 +921,7 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: true
   description: artifact-registry schema (PROPOSED in CLM-300).
@@ -950,7 +934,7 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: true
   description: id-registry schema (PROPOSED in CLM-300).
@@ -963,7 +947,7 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: draft
+  status: candidate
   controlling_approval: null
   proposed_addition: true
   description: claim-register schema (PROPOSED in CLM-300).

@@ -1,0 +1,22 @@
+id: EVID-008
+schema_version: 1
+record_type: evidence-record
+stage: phase-0
+check: schema-metaschema
+tool:
+  name: check-jsonschema
+  version: check-jsonschema, version 0.38.2
+command: .venv/bin/check-jsonschema --check-metaschema {schemas}
+inputs:
+  tree_digest: sha256:3c777cf59cd5a6e3f48c14017419cc67a10789da820595b3867dc07c77c5c06e
+  paths:
+  - specs/data/schemas
+artifact_refs:
+- specs/data/schemas
+requirement_refs: []
+started_at: '2026-12-18T08:36:26Z'
+finished_at: '2026-12-18T08:36:32Z'
+result: pass
+exit_code: 0
+output_digest: sha256:6e03843105fcecad274e749986a5c904a825ffd0ac6ce3ca0126fb632b154db8
+output_location: specs/evidence/outputs/EVID-008.txt

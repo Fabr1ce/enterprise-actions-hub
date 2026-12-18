@@ -1,0 +1,2 @@
+PASS specs/discovery/discovery-report.md diagram 1
+checked 1 mermaid diagrams, 0 failed

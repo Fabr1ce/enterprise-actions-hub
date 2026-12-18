@@ -19,6 +19,7 @@
 | Decision status | The human decision on a claim: `UNDECIDED`, `APPROVED`, `REJECTED`, or `SUPERSEDED`. |
 | Distribution plane | The `enterprise-actions` organization, which hosts approved, published automation for consumption. |
 | EAH | Enterprise Actions Hub. |
+| EMU | Enterprise Managed Users: a GHEC account model where the enterprise identity provider provisions and controls user accounts. |
 | Epistemic state | How much is known about a claim: `GIVEN`, `VERIFIED`, `ASSUMED`, `PROPOSED`, or `OPEN`. |
 | EVID record | One validation run's evidence record, under `specs/evidence/runs/`. |
 | Gate | The Phase 6 review-entry gate or the Phase 7 readiness gate. |
@@ -27,6 +28,7 @@
 | GitHub App | A GitHub integration identity with fine-grained permissions and short-lived installation tokens. |
 | `GITHUB_TOKEN` | The automatic, job-scoped token GitHub Actions issues to each workflow job. |
 | Immutable release | A GitHub release whose tag and assets cannot change after publication, where the platform supports it. |
+| Installation access token | A short-lived token a GitHub App obtains for one installation, limited to that installation's permissions and repositories. |
 | Manifest | An aggregate stage evidence record (`MANIFEST-` identifier) that cites EVID records. |
 | NO-GO | The final readiness value used when any readiness criterion is unmet. |
 | PAT | Personal access token. EAH automation does not use PATs. |

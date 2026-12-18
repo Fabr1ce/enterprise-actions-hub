@@ -1,0 +1,73 @@
+id: MANIFEST-PHASE-0
+schema_version: 1
+record_type: evidence-manifest
+stage: phase-0
+candidate_commit: null
+inputs_tree_digest: sha256:3c777cf59cd5a6e3f48c14017419cc67a10789da820595b3867dc07c77c5c06e
+consolidated_by: agent-7
+created_at: '2026-12-18T08:37:51Z'
+coverage:
+  description: 'Phase 0 candidate: bootstrap baseline plus discovery report, Phase 0 claims, open questions, and risks.'
+  artifacts:
+  - specs/discovery/discovery-report.md
+  - specs/claim-register.yaml
+  - specs/open-questions-and-assumptions.md
+  - specs/risk-register.md
+  - specs/program-status.yaml
+  - specs/artifact-registry.yaml
+  - AGENTS.md
+  - tools
+required_checks:
+- check: validator-unit-tests
+  status: pass
+  evid_refs:
+  - EVID-007
+- check: schema-metaschema
+  status: pass
+  evid_refs:
+  - EVID-008
+- check: schema-fixtures
+  status: pass
+  evid_refs:
+  - EVID-009
+- check: internal-links
+  status: pass
+  evid_refs:
+  - EVID-010
+- check: mermaid
+  status: pass
+  evid_refs:
+  - EVID-011
+- check: consistency
+  status: pass
+  evid_refs:
+  - EVID-012
+- check: policy-vectors
+  status: not-applicable
+  evid_refs: []
+  reason: No policy engine or policy rules exist until Phase 3.
+- check: external-links
+  status: not-applicable
+  evid_refs: []
+  reason: Volatile documentation and repository evidence is recorded as dated SHA-256 digests in specs/claim-register.yaml, not as a deterministic link check.
+evid_refs:
+- EVID-007
+- EVID-008
+- EVID-009
+- EVID-010
+- EVID-011
+- EVID-012
+aggregate_result: pass-with-gaps
+gaps:
+- check: policy-vectors
+  status: not-applicable
+  reason: No policy engine or policy rules exist until Phase 3.
+  blocking: false
+- check: external-links
+  status: not-applicable
+  reason: Volatile documentation and repository evidence is recorded as dated SHA-256 digests in specs/claim-register.yaml, not as a deterministic link check.
+  blocking: false
+reviewer:
+  role: agent-7
+  independent: false
+  note: Assembled in the authoring session by the Agent 7 role. Not an independent review.

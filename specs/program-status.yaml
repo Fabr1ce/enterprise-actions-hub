@@ -1,20 +1,22 @@
 # EAH specification program status. Owner: agent-2. Schema: specs/data/schemas/program-status.schema.json
 # The consistency checker rejects any next_permitted_action that skips a checkpoint or gate.
+# latest_candidate_commit is null while the candidate is the commit that contains this file;
+# its SHA is reported at the checkpoint and recorded in specs/approvals/phase-0.yaml.
 schema_version: 1
 record_type: program-status
 program: enterprise-actions-hub-specification
-updated_at: "2026-12-18T05:30:00Z"
-current_stage: bootstrap
-stage_state: in-progress
+updated_at: "2026-12-18T08:23:36Z"
+current_stage: phase-0
+stage_state: awaiting-checkpoint
 latest_candidate_commit: null
 latest_approved_commit: null
 approval_lineage: []
-blockers: [CLM-006]
+blockers: [CLM-006, CLM-013, CLM-014, CLM-015, CLM-016, CLM-017, CLM-018, CLM-019, CLM-102, CLM-105, CLM-201, CLM-202]
 active_changes: []
 next_permitted_action:
-  action: execute-stage
+  action: human-checkpoint-decision
   stage: phase-0
-  description: "Bootstrap validation has passed (see specs/evidence/manifests/bootstrap.yaml). Phase 0 discovery may start. After Phase 0, stop for the human checkpoint."
+  description: "STOP. The human project owner decides the Phase 0 checkpoint on the candidate commit (bootstrap baseline plus Phase 0 discovery): APPROVED, APPROVED_WITH_CONDITIONS, REJECTED, or BLOCKED, and confirms or changes each proposed blocking classification. No agent may start Phase 1 or write specs/approvals/ before that decision."
 final_readiness: NO-GO
 implementation_authorization:
   authorized: false
