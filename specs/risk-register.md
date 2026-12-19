@@ -3,7 +3,7 @@
 - Owner: agent-2 (consolidates RISK- entries from every agent)
 - Reviewer: agent-9
 - Stage: seeded at bootstrap, extended in Phase 0, consolidated in Phase 6
-- Status: candidate for the Phase 0 checkpoint
+- Status: approved at the Phase 0 checkpoint (specs/approvals/phase-0.yaml), then extended with the checkpoint's consequences
 
 Each entry lists owner, likelihood and impact (qualitative and PROPOSED until a scoring method is approved), mitigation, and status. Numeric targets are never invented.
 
@@ -48,8 +48,8 @@ Each entry lists owner, likelihood and impact (qualitative and PROPOSED until a 
 - Owner: agent-2
 - Description: The reference repository (CLM-012, CLM-200) uses a PAT secret, `GITHUB_TOKEN` write publishing, and audit-only egress. Copying its workflows would bring these patterns into EAH.
 - Likelihood: medium. Impact: high (credential exposure, ungoverned publishing).
-- Mitigation: Replace the reference (CLM-013) and reuse only the patterns listed in discovery report section 2.4. Any reused code goes through Phase 4 review.
-- Status: open, non-blocking (proposed)
+- Mitigation: Replace the reference (CLM-013, approved at the Phase 0 checkpoint) and reuse only the patterns listed in discovery report section 2.4. Any reused code goes through Phase 4 review.
+- Status: open, non-blocking
 
 ### RISK-100: Organization-level reconciliation needs broad permissions at scale
 
@@ -57,7 +57,7 @@ Each entry lists owner, likelihood and impact (qualitative and PROPOSED until a 
 - Description: If OQ-100 resolves to option A or D, the Enterprise Policy Controller App needs Organization "Administration" write in 200 or more organizations (CLM-101). That is a broad permission, and its compromise would affect every organization.
 - Likelihood: low. Impact: critical.
 - Mitigation (PROPOSED for Phase 2 and Phase 4): key isolation in a protected environment, short-lived installation tokens, bounded concurrency, per-organization change logs, drift-only mode until approval, and a separate App that is never used for publishing.
-- Status: open, blocking until OQ-100 is decided (proposed)
+- Status: open, non-blocking. OQ-100 resolved to option D at the Phase 0 checkpoint (CLM-024), so the risk now applies and no longer waits on a decision. Phase 2 and Phase 4 must specify the mitigations.
 
 ### RISK-101: Conclusions drawn from absence in documentation
 
@@ -65,6 +65,14 @@ Each entry lists owner, likelihood and impact (qualitative and PROPOSED until a 
 - Description: CLM-101 rests on endpoints not being listed in the official references. Documentation can lag the product.
 - Likelihood: low to medium. Impact: medium (an option might be rejected unnecessarily, or appear wrongly available).
 - Mitigation: Confirm against a real enterprise or with GitHub support before Phase 2 makes the decision normative. Re-retrieve the docs and compare digests at each checkpoint.
+- Status: open, non-blocking (proposed)
+
+### RISK-102: GHEC and GHES feature gaps
+
+- Owner: agent-3
+- Description: EAH must run on both products (CLM-020), but they differ. GHES has no GitHub-hosted runners (CLM-110), no documented per-site Pages visibility (CLM-105), immutable releases only from 3.20 (CLM-106), and different rate-limit and audit-log retention behavior (CLM-203). Designing for GHEC alone would break GHES adopters.
+- Likelihood: high. Impact: medium to high (features unavailable or insecure on one product).
+- Mitigation (PROPOSED for Phase 2): a product and version feature matrix, a capability flag in adopter configuration for each difference, a documented fallback for each gap, and conformance tests per product.
 - Status: open, non-blocking (proposed)
 
 ### RISK-502: Documentation evidence ages

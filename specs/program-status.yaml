@@ -1,26 +1,27 @@
 # EAH specification program status. Owner: agent-2. Schema: specs/data/schemas/program-status.schema.json
 # The consistency checker rejects any next_permitted_action that skips a checkpoint or gate.
 # latest_candidate_commit is null while the candidate is the commit that contains this file;
-# its SHA is reported at the checkpoint and recorded in specs/approvals/phase-0.yaml.
+# its SHA is reported at the checkpoint and recorded in specs/approvals/<stage>.yaml.
 schema_version: 1
 record_type: program-status
 program: enterprise-actions-hub-specification
-updated_at: "2026-12-18T08:23:36Z"
+updated_at: "2026-12-19T17:29:06Z"
 current_stage: phase-0
-stage_state: awaiting-checkpoint
-latest_candidate_commit: null
-latest_approved_commit: null
-approval_lineage: []
-blockers: [CLM-006, CLM-013, CLM-014, CLM-015, CLM-016, CLM-017, CLM-018, CLM-019, CLM-102, CLM-105, CLM-201, CLM-202]
+stage_state: approved-with-conditions
+latest_candidate_commit: 52cbdea1d8dc48dafcbea14a5f467afda7b20be7
+latest_approved_commit: 52cbdea1d8dc48dafcbea14a5f467afda7b20be7
+approval_lineage:
+  - {stage: phase-0, record: specs/approvals/phase-0.yaml, commit: 52cbdea1d8dc48dafcbea14a5f467afda7b20be7, decision: APPROVED_WITH_CONDITIONS}
+blockers: [CLM-016, CLM-105, CLM-111, CLM-112, CLM-202, CLM-204]
 active_changes: []
 next_permitted_action:
-  action: human-checkpoint-decision
-  stage: phase-0
-  description: "STOP. The human project owner decides the Phase 0 checkpoint on the candidate commit (bootstrap baseline plus Phase 0 discovery): APPROVED, APPROVED_WITH_CONDITIONS, REJECTED, or BLOCKED, and confirms or changes each proposed blocking classification. No agent may start Phase 1 or write specs/approvals/ before that decision."
+  action: execute-stage
+  stage: phase-1
+  description: "Phase 0 was approved with conditions (specs/approvals/phase-0.yaml). Phase 1 may start when the project owner says so. Conditions: unanswered open questions stay blocking and their requirements are written as conditional; CLM-013 (replace) and OQ-100 option D are decided, with ADRs in Phase 2; Phase 1 assumes nothing beyond CLM-020 to CLM-025."
 final_readiness: NO-GO
 implementation_authorization:
   authorized: false
   authorized_sha: null
   repositories: []
   record: null
-human_decisions: [CLM-001, CLM-002, CLM-003, CLM-004, CLM-005]
+human_decisions: [CLM-001, CLM-002, CLM-003, CLM-004, CLM-005, CLM-020, CLM-021, CLM-022, CLM-023, CLM-024, CLM-025]

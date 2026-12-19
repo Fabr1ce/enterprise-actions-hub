@@ -1,0 +1,45 @@
+# Phase 0 checkpoint record. Owner: agent-2. Schema: specs/data/schemas/checkpoint-record.schema.json
+# Append-only. Never edited after commit; a later decision supersedes it with a new record.
+schema_version: 1
+record_type: checkpoint-record
+stage: phase-0
+gate: checkpoint
+candidate_commit: 52cbdea1d8dc48dafcbea14a5f467afda7b20be7
+approver:
+  identity: Fabr1ce
+  role: human-project-owner
+decision: APPROVED_WITH_CONDITIONS
+decided_at: "2026-12-19T17:29:06Z"
+approved_scope:
+  - "Bootstrap baseline at 319ad6aa02eccf6345e72d0e678527dfb0075fa1 and Phase 0 discovery baseline at the candidate commit."
+  - "Process conventions proposed in CLM-006 (claim register, checkpoint records, evidence layout, MANIFEST- identifiers, tools/, pytest.ini, .gitignore, record formats)."
+  - "Reference project disposition: replace (CLM-013)."
+  - "Boundary for 'Inside GitHub Enterprise' as stated in CLM-014."
+  - "Enterprise allowed-actions authentication path: option D (CLM-024)."
+conditions:
+  - "Every open question the project owner has not answered stays blocking. Requirements that depend on one are written as conditional, and final readiness stays NO-GO."
+  - "CLM-013 (replace) and OQ-100 option D are recorded as decided. Their ADRs are written in Phase 2."
+  - "Phase 1 must not assume answers to OQ-001 to OQ-005, OQ-200, or OQ-201 beyond what the project owner gave at this checkpoint (CLM-020 to CLM-025)."
+blocking_decisions:
+  - {item_id: OQ-001, decision: non-blocking, rationale: "Answered: the owner's enterprise uses GHEC; EAH must work on GHEC and GHES (CLM-020)."}
+  - {item_id: OQ-002, decision: blocking, rationale: "The answer 'Actions' needs clarification; kept blocking under condition 1."}
+  - {item_id: OQ-003, decision: non-blocking, rationale: "Answered: support either Enterprise Managed Users or personal accounts (CLM-021)."}
+  - {item_id: OQ-004, decision: non-blocking, rationale: "Answered: GitHub-native tooling (CodeQL, GHAS); self-hosted runners allowed (CLM-022)."}
+  - {item_id: OQ-005, decision: non-blocking, rationale: "Answered: all enterprise members (CLM-023)."}
+  - {item_id: OQ-006, decision: non-blocking, rationale: "Confirmed non-blocking by the project owner."}
+  - {item_id: OQ-100, decision: non-blocking, rationale: "Answered: option D (CLM-024)."}
+  - {item_id: OQ-101, decision: blocking, rationale: "GHES support is required, so the question applies; unanswered, kept blocking under condition 1."}
+  - {item_id: OQ-200, decision: non-blocking, rationale: "Answered: no sandbox; EAH offers an optional integration point (CLM-025)."}
+  - {item_id: OQ-201, decision: blocking, rationale: "The owner asked for a proposal (CLM-204); kept blocking until it is decided."}
+  - {item_id: CLM-006, decision: non-blocking, rationale: "Approved by the project owner."}
+  - {item_id: CLM-013, decision: non-blocking, rationale: "Approved by the project owner: replace."}
+  - {item_id: CLM-014, decision: non-blocking, rationale: "Confirmed by the project owner. The GHES runner amendment is proposed separately in CLM-111."}
+approval_message:
+  reference: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, two consecutive user messages answering the Phase 0 checkpoint. The digest covers both texts joined by a line containing '---'."
+  timestamp: "2026-12-19T17:29:06Z"
+  digest: "sha256:e15504805030fec845f866d60f81ea2f8165e8a590f1d9fc0fc53622cbbb1191"
+  excerpt: "1. Approved with conditions, 2. Add your proposition, 3. what ref repo?, 4. confirm, 5. D, 6. confirmed, 7. where do i find these, 8. Fabr1ce / ... the proposed conditions are ok, clm-013 is replace"
+approval_lineage: []
+supersedes: null
+recorded_by: agent-2
+final_readiness_at_decision: NO-GO

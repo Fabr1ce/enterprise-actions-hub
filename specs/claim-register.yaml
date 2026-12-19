@@ -61,8 +61,8 @@ claims:
     owner: agent-2
     affected_artifacts: [AGENTS.md, specs/artifact-registry.yaml, specs/claim-register.yaml, specs/program-status.yaml, tools]
     epistemic_state: PROPOSED
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "Every later stage records evidence, claims, and approvals in these formats. If they are rejected, the process artifacts must be reworked before Phase 1.", human_decision: null}
+    decision_status: APPROVED
+    blocking: {proposed: true, rationale: "Every later stage records evidence, claims, and approvals in these formats. If they are rejected, the process artifacts must be reworked before Phase 1. Approved at the Phase 0 checkpoint ('Add your proposition').", human_decision: non-blocking}
     sources: []
     related_ids: []
   - id: CLM-007
@@ -122,7 +122,7 @@ claims:
     affected_artifacts: [specs/discovery/discovery-report.md]
     epistemic_state: VERIFIED
     decision_status: UNDECIDED
-    blocking: {proposed: false, rationale: "Confirmed as far as the approved sources allow. The remaining gap is OQ-006, which is non-blocking for Phase 1.", human_decision: null}
+    blocking: {proposed: false, rationale: "Confirmed as far as the approved sources allow. The remaining gap is OQ-006, which is non-blocking for Phase 1. OQ-006 confirmed non-blocking at the Phase 0 checkpoint.", human_decision: non-blocking}
     sources:
       - {kind: repository, ref: "https://github.com/gh-actions-governance/actions-marketplace/blob/6d4decba573290fc8da4b4e4efc3b4e42fcbbb88/src/updater.ps1#L26-L60", retrieved_at: "2026-12-18T06:34:36Z", version: "6d4decba573290fc8da4b4e4efc3b4e42fcbbb88", digest: "sha256:c55376e48a82d1af69fd98cd23801deda8c594fc55c0adcd6520eee857809350"}
       - {kind: repository, ref: "https://github.com/gh-actions-governance/actions-marketplace/blob/6d4decba573290fc8da4b4e4efc3b4e42fcbbb88/README.md#L21", retrieved_at: "2026-12-18T06:34:36Z", version: "6d4decba573290fc8da4b4e4efc3b4e42fcbbb88", digest: "sha256:445aea7777790355acab90e135a3e86b9b2e8eccfb8b030789922e8c2fba215d"}
@@ -157,8 +157,8 @@ claims:
     owner: agent-2
     affected_artifacts: [specs/discovery/discovery-report.md, specs/architecture/decisions]
     epistemic_state: PROPOSED
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "The Phase 2 architecture ADR depends on this decision. It is not a Phase 1 prerequisite.", human_decision: null}
+    decision_status: APPROVED
+    blocking: {proposed: true, rationale: "The Phase 2 architecture ADR depends on this decision. It is not a Phase 1 prerequisite. Approved at the Phase 0 checkpoint: replace. The ADR is written in Phase 2.", human_decision: non-blocking}
     sources: []
     related_ids: [RISK-003]
   - id: CLM-014
@@ -166,8 +166,8 @@ claims:
     owner: agent-2
     affected_artifacts: [specs/discovery/discovery-report.md]
     epistemic_state: PROPOSED
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "The Phase 2 hosting boundaries and catalog access architecture depend on it.", human_decision: null}
+    decision_status: APPROVED
+    blocking: {proposed: true, rationale: "The Phase 2 hosting boundaries and catalog access architecture depend on it. Confirmed at the Phase 0 checkpoint. The runner clause cannot hold on GHES (CLM-110); amendment proposed in CLM-111.", human_decision: non-blocking}
     sources: []
     related_ids: [OQ-200, OQ-201, OQ-005]
   - id: CLM-015
@@ -175,8 +175,8 @@ claims:
     owner: agent-2
     affected_artifacts: [specs/discovery/discovery-report.md]
     epistemic_state: OPEN
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "Every platform-dependent design (Pages access, immutable releases, rate limits, App permissions) stays conditional, and v5 makes the final verdict NO-GO while it is unknown.", human_decision: null}
+    decision_status: SUPERSEDED
+    blocking: {proposed: true, rationale: "Every platform-dependent design (Pages access, immutable releases, rate limits, App permissions) stays conditional, and v5 makes the final verdict NO-GO while it is unknown. Answered at the Phase 0 checkpoint; superseded by CLM-020.", human_decision: non-blocking}
     sources: []
     related_ids: [OQ-001]
   - id: CLM-016
@@ -185,7 +185,7 @@ claims:
     affected_artifacts: [specs/discovery/discovery-report.md]
     epistemic_state: OPEN
     decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "Reconciliation scope and the installation strategy depend on it.", human_decision: null}
+    blocking: {proposed: true, rationale: "Reconciliation scope and the installation strategy depend on it. Kept blocking at the Phase 0 checkpoint: the answer 'Actions' needs clarification.", human_decision: blocking}
     sources: []
     related_ids: [OQ-002]
   - id: CLM-017
@@ -193,8 +193,8 @@ claims:
     owner: agent-2
     affected_artifacts: [specs/discovery/discovery-report.md]
     epistemic_state: OPEN
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "Catalog access and the approver identity source depend on it.", human_decision: null}
+    decision_status: SUPERSEDED
+    blocking: {proposed: true, rationale: "Catalog access and the approver identity source depend on it. Answered at the Phase 0 checkpoint; superseded by CLM-021.", human_decision: non-blocking}
     sources: []
     related_ids: [OQ-003]
   - id: CLM-018
@@ -202,8 +202,8 @@ claims:
     owner: agent-2
     affected_artifacts: [specs/discovery/discovery-report.md]
     epistemic_state: OPEN
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "The assessment design and runner placement depend on it.", human_decision: null}
+    decision_status: SUPERSEDED
+    blocking: {proposed: true, rationale: "The assessment design and runner placement depend on it. Answered at the Phase 0 checkpoint; superseded by CLM-022.", human_decision: non-blocking}
     sources: []
     related_ids: [OQ-004]
   - id: CLM-019
@@ -211,11 +211,71 @@ claims:
     owner: agent-2
     affected_artifacts: [specs/discovery/discovery-report.md]
     epistemic_state: OPEN
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "v5 requires catalog access to be validated before continuing and a fallback to be defined.", human_decision: null}
+    decision_status: SUPERSEDED
+    blocking: {proposed: true, rationale: "v5 requires catalog access to be validated before continuing and a fallback to be defined. Answered at the Phase 0 checkpoint; superseded by CLM-023.", human_decision: non-blocking}
     sources: []
     related_ids: [OQ-005]
   # ---------------------------------------------------------------- Phase 0 (agent-3)
+  - id: CLM-020
+    statement: "EAH is a reusable solution that any company can clone or copy and adapt to its own Actions, similar in purpose to the reference project. It must work on both GitHub Enterprise Cloud and GitHub Enterprise Server. The human project owner's own enterprise uses GitHub Enterprise Cloud. Product and version differences are adopter configuration, not separate designs."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/open-questions-and-assumptions.md, specs/program-status.yaml]
+    epistemic_state: GIVEN
+    decision_status: APPROVED
+    blocking: {proposed: false, rationale: "Recorded human decision at the Phase 0 checkpoint.", human_decision: non-blocking}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, Phase 0 checkpoint answers, '7. Enterprise Cloud, I want EAH to be a repo any company can clone/copy and use/adapt ... it should be able to work for GHEC and GHES'"}
+    related_ids: [OQ-001, OQ-102, RISK-102]
+  - id: CLM-021
+    statement: "EAH must work with either Enterprise Managed Users or personal accounts, whichever the adopting enterprise uses. The identity provider and the SSO and SCIM setup are adopter configuration."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/open-questions-and-assumptions.md]
+    epistemic_state: GIVEN
+    decision_status: APPROVED
+    blocking: {proposed: false, rationale: "Recorded human decision at the Phase 0 checkpoint.", human_decision: non-blocking}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, Phase 0 checkpoint answers, 'Q3-should be able to use either'"}
+    related_ids: [OQ-003]
+  - id: CLM-022
+    statement: "Security assessment uses GitHub-native tooling: CodeQL and GitHub Advanced Security features. Self-hosted runners are allowed."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/open-questions-and-assumptions.md]
+    epistemic_state: GIVEN
+    decision_status: APPROVED
+    blocking: {proposed: false, rationale: "Recorded human decision at the Phase 0 checkpoint.", human_decision: non-blocking}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, Phase 0 checkpoint answers, 'Q4 - Github native tools like codeql and ghas, Q5 - self hosted runners are allowed'"}
+    related_ids: [OQ-004, CLM-111]
+  - id: CLM-023
+    statement: "The catalog audience is all enterprise members. Combined with CLM-104, every member must have read access to the catalog source repository."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/open-questions-and-assumptions.md]
+    epistemic_state: GIVEN
+    decision_status: APPROVED
+    blocking: {proposed: false, rationale: "Recorded human decision at the Phase 0 checkpoint.", human_decision: non-blocking}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, Phase 0 checkpoint answers, 'q5. All members'"}
+    related_ids: [OQ-005, CLM-104, CLM-014]
+  - id: CLM-024
+    statement: "The enterprise allowed-actions policy uses option D: an enterprise owner maintains the enterprise-level baseline manually, and the Enterprise Policy Controller App reconciles organization-level allowed actions with PUT /orgs/{org}/actions/permissions/selected-actions under the Organization 'Administration' write permission (CLM-101). The ADR is written in Phase 2."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/github/app-architecture.md, specs/github/app-permissions.md]
+    epistemic_state: GIVEN
+    decision_status: APPROVED
+    blocking: {proposed: false, rationale: "Recorded human decision at the Phase 0 checkpoint.", human_decision: non-blocking}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, Phase 0 checkpoint answers, '5. D'"}
+    related_ids: [OQ-100, CLM-101, CLM-102, RISK-100]
+  - id: CLM-025
+    statement: "No isolated dynamic-assessment sandbox exists. EAH must offer an optional, adopter-configured integration point for one. Without a configured sandbox, dynamic execution stays out of scope and manual review applies."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/open-questions-and-assumptions.md]
+    epistemic_state: GIVEN
+    decision_status: APPROVED
+    blocking: {proposed: false, rationale: "Recorded human decision at the Phase 0 checkpoint.", human_decision: non-blocking}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, Phase 0 checkpoint answers, 'q200 - no but the option to use should be there'"}
+    related_ids: [OQ-200, CLM-201]
   - id: CLM-100
     statement: "An enterprise-scope allowed-actions policy exists on GHEC and GHES 3.23: PUT /enterprises/{enterprise}/actions/permissions and PUT /enterprises/{enterprise}/actions/permissions/selected-actions. The latter requires the enterprise policy allowed_actions to be 'selected'. The docs say OAuth app tokens and classic PATs need the admin:enterprise scope."
     owner: agent-3
@@ -247,8 +307,8 @@ claims:
     owner: agent-3
     affected_artifacts: [specs/discovery/discovery-report.md, specs/github/app-architecture.md]
     epistemic_state: OPEN
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "An unresolved privileged authentication path requires NO-GO, and the Phase 2 App architecture depends on the choice.", human_decision: null}
+    decision_status: SUPERSEDED
+    blocking: {proposed: true, rationale: "An unresolved privileged authentication path requires NO-GO, and the Phase 2 App architecture depends on the choice. Answered at the Phase 0 checkpoint; superseded by CLM-024.", human_decision: non-blocking}
     sources: []
     related_ids: [OQ-100, RISK-100]
   - id: CLM-103
@@ -281,7 +341,7 @@ claims:
     affected_artifacts: [specs/discovery/discovery-report.md]
     epistemic_state: OPEN
     decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "Catalog access validation depends on it if the product is GHES. Becomes non-blocking if OQ-001 resolves to GHEC.", human_decision: null}
+    blocking: {proposed: true, rationale: "Catalog access validation depends on it if the product is GHES. Becomes non-blocking if OQ-001 resolves to GHEC. Kept blocking at the Phase 0 checkpoint: GHES support is required (CLM-020), so OQ-101 applies.", human_decision: blocking}
     sources:
       - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site", retrieved_at: "2026-12-18T06:58:14Z", product: "GHES", version: "3.23 (HTTP 404)", digest: "sha256:f1de3259f29c45745d90a9a814d3cd44f14c13e3bf4c6d285469f7d644d8cfc2"}
     related_ids: [OQ-101]
@@ -333,6 +393,37 @@ claims:
     verified_at: "2026-12-18T07:02:38Z"
     related_ids: []
   # ---------------------------------------------------------------- Phase 0 (agent-4)
+  - id: CLM-110
+    statement: "GitHub Enterprise Server 3.23 does not support GitHub-hosted runners. GHES users must use self-hosted runners, which can be scoped to a repository, an organization, or the enterprise and restricted with runner groups."
+    owner: agent-3
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence. The decision it forces is CLM-111.", human_decision: null}
+    sources:
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/actions/concepts/runners/github-hosted-runners", retrieved_at: "2026-12-18T16:32:39Z", product: "GHES", version: "3.23", digest: "sha256:b5ec5205b06ae0d1d8ac14f381b53d73fde769a5b5fccc75473fb6da1b4d94c9"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/actions/concepts/runners/self-hosted-runners", retrieved_at: "2026-12-18T16:32:39Z", product: "GHES", version: "3.23", digest: "sha256:3ddd2c3b0dd3bbb78302e7f289aac64dca56cdd8ee0d438d3e6384f6dd0aa4bb"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/admin/managing-github-actions-for-your-enterprise/getting-started-with-github-actions-for-your-enterprise/getting-started-with-github-actions-for-github-enterprise-server", retrieved_at: "2026-12-18T16:32:41Z", product: "GHES", version: "3.23", digest: "sha256:e89144ed3134e8603af1f2522b2ba1251e12f59f31dd1226817e3cee0f29ca5b"}
+    verified_at: "2026-12-18T16:32:41Z"
+    related_ids: [CLM-014, CLM-111]
+  - id: CLM-111
+    statement: "PROPOSED amendment to the runner clause of CLM-014: on GHEC, trusted EAH jobs use GitHub-hosted runners by default. On GHES (CLM-110), or when an adopter chooses, trusted jobs run on dedicated, ephemeral self-hosted runners in a runner group restricted to the EAH platform repositories. Those runners never run untrusted or contributor-controlled code."
+    owner: agent-3
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/open-questions-and-assumptions.md]
+    epistemic_state: PROPOSED
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "Phase 2 hosting boundaries and the Phase 4 runner controls depend on it.", human_decision: null}
+    sources: []
+    related_ids: [OQ-103, CLM-014, CLM-022, CLM-110]
+  - id: CLM-112
+    statement: "PROPOSED minimum supported GHES version: 3.20. GHES 3.20 is the oldest release with documented immutable releases (CLM-106), which distribution relies on for immutable references. Supporting GHES 3.19 would need a mutable-release fallback with extra integrity controls."
+    owner: agent-3
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/open-questions-and-assumptions.md]
+    epistemic_state: PROPOSED
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "Phase 2 platform design and the Phase 4 publishing controls depend on the supported version range.", human_decision: null}
+    sources: []
+    related_ids: [OQ-102, CLM-106, CLM-020]
   - id: CLM-200
     statement: "Security observations from the reference, for Phase 4 only and not yet requirements: a long-lived PAT is passed to a third-party action; GITHUB_TOKEN contents: write publishes catalog data; harden-runner runs in audit mode, which does not block egress; every active uses: reference is pinned to a full commit SHA and Dependabot is configured."
     owner: agent-4
@@ -349,8 +440,8 @@ claims:
     owner: agent-4
     affected_artifacts: [specs/discovery/discovery-report.md]
     epistemic_state: OPEN
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "The security assessment scope depends on it. Without it, dynamic execution stays out of scope.", human_decision: null}
+    decision_status: SUPERSEDED
+    blocking: {proposed: true, rationale: "The security assessment scope depends on it. Without it, dynamic execution stays out of scope. Answered at the Phase 0 checkpoint; superseded by CLM-025.", human_decision: non-blocking}
     sources: []
     related_ids: [OQ-200]
   - id: CLM-202
@@ -359,6 +450,29 @@ claims:
     affected_artifacts: [specs/discovery/discovery-report.md, specs/security/audit-and-retention.md]
     epistemic_state: OPEN
     decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "The audit architecture depends on it, and retention periods must not be invented.", human_decision: null}
+    blocking: {proposed: true, rationale: "The audit architecture depends on it, and retention periods must not be invented. Kept blocking at the Phase 0 checkpoint until the proposal in CLM-204 is decided.", human_decision: blocking}
     sources: []
     related_ids: [OQ-201]
+  - id: CLM-203
+    statement: "On GHEC, the enterprise audit log lists events from the last 180 days and retains Git events for seven days. On GHES 3.23, audit logs are retained indefinitely unless an enterprise owner configures a different retention period, and logs can also be forwarded to an external system. Both products can stream audit events to Amazon S3, Azure Blob Storage, Azure Event Hubs, Datadog, Google Cloud Storage, and Splunk."
+    owner: agent-4
+    affected_artifacts: [specs/discovery/discovery-report.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence supporting the proposal in CLM-204.", human_decision: null}
+    sources:
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/about-the-audit-log-for-your-enterprise", retrieved_at: "2026-12-18T15:55:26Z", product: "GHEC", version: "latest", digest: "sha256:6613409508d5de68b80ada5681cef5e838a17b68d77fb6820506c21ead7d07e1"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise", retrieved_at: "2026-12-18T15:55:26Z", product: "GHEC", version: "latest", digest: "sha256:f660f8baae3042e5277d7f973a48b99c45f9ec18634a836e6167e54987abb0b7"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/about-the-audit-log-for-your-enterprise", retrieved_at: "2026-12-18T15:55:27Z", product: "GHES", version: "3.23", digest: "sha256:726944d2339a6b3df6a60c6a444af8203ed624951e8e753d1ccc814eceb00f20"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise", retrieved_at: "2026-12-18T15:55:27Z", product: "GHES", version: "3.23", digest: "sha256:487c3795d0c12a10846a34d47ab5ab373045a66eb0fd5bcb7df8be8239df83f3"}
+    verified_at: "2026-12-18T15:55:27Z"
+    related_ids: [CLM-202, CLM-204]
+  - id: CLM-204
+    statement: "PROPOSED audit storage model with two layers. Layer 1: EAH's own decision records (requests, assessments, approvals, exceptions, publications) are append-only files in the EAH platform repository, protected by rulesets, and kept for the life of the repository. This works the same on GHEC and GHES. Layer 2: GitHub's enterprise audit log covers platform events. Because GHEC shows only 180 days (CLM-203), EAH documents optional audit-log streaming to one of the supported destinations, chosen by the adopter. EAH ships no regulatory retention period of its own. The retention period is an adopter setting, and the administrator guide states that 180 days may not meet audit requirements."
+    owner: agent-4
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/open-questions-and-assumptions.md]
+    epistemic_state: PROPOSED
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "Phase 1 non-functional targets and the Phase 4 audit specification depend on it.", human_decision: null}
+    sources: []
+    related_ids: [OQ-201, CLM-202, CLM-203]

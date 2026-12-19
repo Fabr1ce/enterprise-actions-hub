@@ -12,8 +12,8 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: Standing authoritative rules; changes need checkpoint approval.
 - path: README.md
@@ -57,8 +57,8 @@ entries:
   - process-critical
   reviewers:
   - agent-2
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: true
   description: Ignores local tooling and scratch space.
 - path: pytest.ini
@@ -70,8 +70,8 @@ entries:
   - process-critical
   reviewers:
   - agent-2
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: true
   description: Pytest configuration for validator tests.
 - path: tools
@@ -83,8 +83,8 @@ entries:
   - process-critical
   reviewers:
   - agent-2
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: true
   description: 'Validation tooling: pinned requirements, strict YAML loader, fixture runner, consistency checker, evidence writer, Mermaid lock file. Specification-validation tooling only, not production code.'
 - path: specs/program-status.yaml
@@ -96,8 +96,8 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: Resume state and next permitted action.
 - path: specs/artifact-registry.yaml
@@ -109,8 +109,8 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: This registry.
 - path: specs/id-registry.yaml
@@ -122,8 +122,8 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: Identifier prefixes, ranges, reservations.
 - path: specs/claim-register.yaml
@@ -135,8 +135,8 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: true
   description: Structured claim register (location PROPOSED in CLM-006).
 - path: specs/glossary.md
@@ -148,8 +148,8 @@ entries:
   - standard
   reviewers:
   - agent-1
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: Domain terms and abbreviations.
 - path: specs/open-questions-and-assumptions.md
@@ -161,8 +161,8 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: OQ- and ASM- entries consolidated from all agents.
 - path: specs/risk-register.md
@@ -174,8 +174,8 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: RISK- entries consolidated from all agents.
 - path: specs/toolchain.md
@@ -187,8 +187,8 @@ entries:
   - process-critical
   reviewers:
   - agent-2
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: Pinned validation toolchain.
 - path: specs/evidence/runs/*.yaml
@@ -200,8 +200,8 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: One EVID run record per validation run.
 - path: specs/evidence/outputs/*.txt
@@ -213,8 +213,8 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: Captured output for each EVID run.
 - path: specs/evidence/manifests/*.yaml
@@ -226,8 +226,8 @@ entries:
   - process-critical
   reviewers:
   - agent-9
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: Aggregate stage manifests (MANIFEST- identifiers).
 - path: specs/approvals
@@ -246,6 +246,20 @@ entries:
     final_owner: agent-2
     final_phase: phase-7
   description: Skeleton directory (.gitkeep only) for human checkpoint records, written only after explicit human decisions.
+- path: specs/approvals/*.yaml
+  kind: pattern
+  owner: agent-2
+  created_in: phase-0
+  finalized_in: phase-7
+  criticality:
+  - process-critical
+  - security-critical
+  reviewers:
+  - human-project-owner
+  status: approved
+  controlling_approval: null
+  proposed_addition: true
+  description: Append-only human checkpoint records, one per stage decision, written by agent-2 after an explicit human decision.
 - path: specs/discovery/discovery-report.md
   kind: file
   owner: agent-2
@@ -259,8 +273,8 @@ entries:
   - architecture-critical
   reviewers:
   - agent-3
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: Phase 0 discovery report.
 - path: specs/product
@@ -776,8 +790,8 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: Data and schema versioning; initial bootstrap content, expanded in Phase 3.
 - path: specs/data/data-model.md
@@ -842,8 +856,8 @@ entries:
   - architecture-critical
   reviewers:
   - agent-6
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: JSON Schemas; product schemas are added in Phase 3.
 - path: specs/data/schemas/fixtures
@@ -855,8 +869,8 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: Valid and invalid fixtures with sidecar expectations.
 - path: specs/data/schemas/checkpoint-record.schema.json
@@ -869,8 +883,8 @@ entries:
   - security-critical
   reviewers:
   - agent-6
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: Checkpoint record schema (required by v5).
 - path: specs/data/schemas/evidence-manifest.schema.json
@@ -882,8 +896,8 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: false
   description: Evidence manifest schema (required by v5).
 - path: specs/data/schemas/evidence-record.schema.json
@@ -895,8 +909,8 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: true
   description: evidence-record schema (PROPOSED in CLM-300).
 - path: specs/data/schemas/program-status.schema.json
@@ -908,8 +922,8 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: true
   description: program-status schema (PROPOSED in CLM-300).
 - path: specs/data/schemas/artifact-registry.schema.json
@@ -921,8 +935,8 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: true
   description: artifact-registry schema (PROPOSED in CLM-300).
 - path: specs/data/schemas/id-registry.schema.json
@@ -934,8 +948,8 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: true
   description: id-registry schema (PROPOSED in CLM-300).
 - path: specs/data/schemas/claim-register.schema.json
@@ -947,8 +961,8 @@ entries:
   - process-critical
   reviewers:
   - agent-6
-  status: candidate
-  controlling_approval: null
+  status: approved
+  controlling_approval: specs/approvals/phase-0.yaml
   proposed_addition: true
   description: claim-register schema (PROPOSED in CLM-300).
 - path: specs/workflows
