@@ -24,7 +24,7 @@ Each entry states owner, the question or assumption, why it matters, a proposed 
 - Why it matters: Reconciliation scope, installation strategy, and per-organization failure isolation (CLM-016).
 - Proposed blocking: yes, for Phase 2.
 - Resolution: an inventory (count and names, or an agreed source of truth) and an ownership decision.
-- Status: Answered after the Phase 0 checkpoint: 'Actions' means GitHub Actions (CLM-026). The proposed reading, that organization inventory, organization names, and App ownership are adopter configuration, is CLM-027 and awaits confirmation at the Phase 1 checkpoint. Proposed blocking for Phase 2 only.
+- Status: Answered after the Phase 0 checkpoint: 'Actions' means GitHub Actions (CLM-026). The reading that organization inventory, organization names, and App ownership are adopter configuration (CLM-027) was confirmed at the Phase 1 checkpoint. Non-blocking.
 
 ### OQ-003: Identity provider and account model
 
@@ -125,7 +125,7 @@ Each entry states owner, the question or assumption, why it matters, a proposed 
 - Why it matters: NFR-010, AC-053, and the access-check interval (AC-011). The master prompt forbids inventing it.
 - Proposed blocking: no for Phase 2; yes for the Phase 7 readiness gate, because AC-011 and AC-053 cannot pass without it.
 - Resolution: the project owner or adopter sets a target, or approves making it an adopter setting with no default.
-- Status: Opened in Phase 1.
+- Status: Answered at the Phase 1 checkpoint: an optional adopter setting with no default (CLM-033). Non-blocking.
 
 ### OQ-701: Reconciliation convergence target
 
@@ -134,7 +134,7 @@ Each entry states owner, the question or assumption, why it matters, a proposed 
 - Why it matters: NFR-011, AC-054, and the reconciliation schedule.
 - Proposed blocking: no for Phase 2; yes for the Phase 7 readiness gate.
 - Resolution: as for OQ-700.
-- Status: Opened in Phase 1.
+- Status: Answered at the Phase 1 checkpoint: an optional adopter setting with no default (CLM-033). Non-blocking.
 
 ### OQ-702: Availability target
 
@@ -143,7 +143,7 @@ Each entry states owner, the question or assumption, why it matters, a proposed 
 - Why it matters: NFR-012 and AC-055.
 - Proposed blocking: no for Phase 2; yes for the Phase 7 readiness gate.
 - Resolution: as for OQ-700.
-- Status: Opened in Phase 1.
+- Status: Answered at the Phase 1 checkpoint: an optional adopter setting with no default (CLM-033). Non-blocking.
 
 ### OQ-703: Recovery time and recovery point objectives
 
@@ -152,7 +152,7 @@ Each entry states owner, the question or assumption, why it matters, a proposed 
 - Why it matters: NFR-013 and AC-056.
 - Proposed blocking: no for Phase 2; yes for the Phase 7 readiness gate.
 - Resolution: as for OQ-700.
-- Status: Opened in Phase 1.
+- Status: Answered at the Phase 1 checkpoint: an optional adopter setting with no default (CLM-033). Non-blocking.
 
 ### OQ-704: Catalog accessibility standard
 
@@ -161,7 +161,7 @@ Each entry states owner, the question or assumption, why it matters, a proposed 
 - Why it matters: NFR-020 and AC-061.
 - Proposed blocking: no for Phase 2; yes for the Phase 7 readiness gate.
 - Resolution: the project owner names a standard, or approves making it an adopter setting.
-- Status: Opened in Phase 1.
+- Status: Answered at the Phase 1 checkpoint: an optional adopter setting with no default (CLM-033). Non-blocking.
 
 ### OQ-705: Adoption targets
 
@@ -170,7 +170,7 @@ Each entry states owner, the question or assumption, why it matters, a proposed 
 - Why it matters: Success metrics only. No requirement depends on it.
 - Proposed blocking: no.
 - Resolution: the project owner or adopter sets targets, or declares them adopter settings.
-- Status: Opened in Phase 1.
+- Status: Answered at the Phase 1 checkpoint: an optional adopter setting with no default (CLM-033). Non-blocking.
 
 ### OQ-706: Request turnaround targets
 
@@ -179,7 +179,7 @@ Each entry states owner, the question or assumption, why it matters, a proposed 
 - Why it matters: Success metrics only.
 - Proposed blocking: no.
 - Resolution: as for OQ-705.
-- Status: Opened in Phase 1.
+- Status: Answered at the Phase 1 checkpoint: an optional adopter setting with no default (CLM-033). Non-blocking.
 
 ### OQ-707: Enterprise members without organization membership
 
@@ -188,7 +188,7 @@ Each entry states owner, the question or assumption, why it matters, a proposed 
 - Why it matters: FR-004 promises catalog access to every enterprise member, but internal repository read access comes from organization membership (CLM-113).
 - Proposed blocking: no for Phase 1; yes for Phase 2, which must verify it against the official documentation.
 - Resolution: Phase 2 evidence from the official documentation, or a decision to define the audience as organization members.
-- Status: Opened in Phase 1.
+- Status: Confirmed at the Phase 1 checkpoint: non-blocking for Phase 1. Phase 2 must answer it from the official documentation.
 
 ### OQ-708: License for adopters
 

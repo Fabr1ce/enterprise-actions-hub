@@ -65,7 +65,7 @@ EAH covers these capabilities. Each maps to requirements in [requirements.md](re
 
 ## 5. MVP boundary
 
-This boundary is PROPOSED in CLM-700. The specification program still specifies every capability in section 4. The boundary only orders implementation.
+This boundary was PROPOSED in CLM-700 and approved at the Phase 1 checkpoint. The specification program still specifies every capability in section 4. The boundary only orders implementation.
 
 **In the MVP:**
 
@@ -146,11 +146,11 @@ Remaining limits:
 - **Product differences:** RISK-102 and FR-032.
 - **Adopter inputs:** product and version, organizations, App registrations, approver groups, runner choice, audit streaming, and sandbox (FR-031).
 
-## 10. Open targets
+## 10. Operational and adoption targets
 
-The master prompt keeps these targets open unless approved evidence supplies them. Each is an open question in [open-questions-and-assumptions.md](../open-questions-and-assumptions.md) and is tracked by CLM-702.
+The master prompt keeps these targets open unless approved evidence supplies them. The project owner decided that each is an optional adopter setting with no default (CLM-033). EAH measures each one and reports it against the setting, or as "not set".
 
-| Target | Open question | Used by |
+| Target | Former open question | Used by |
 |---|---|---|
 | Catalog freshness | OQ-700 | NFR-010, FR-006, FR-021 |
 | Reconciliation convergence and drift detection | OQ-701 | NFR-011, FR-022, FR-023 |
@@ -160,7 +160,7 @@ The master prompt keeps these targets open unless approved evidence supplies the
 | Adoption | OQ-705 | [success-metrics.md](success-metrics.md) |
 | Request turnaround | OQ-706 | [success-metrics.md](success-metrics.md) |
 
-Retention is not open. It is decided by CLM-204: EAH keeps its own records for the life of the repository, and audit-log retention is an adopter setting (NFR-009).
+Retention is not open either. It is decided by CLM-204: EAH keeps its own records for the life of the repository, and audit-log retention is an adopter setting (NFR-009).
 
 ## 11. Related documents
 

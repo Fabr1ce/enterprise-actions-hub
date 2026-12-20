@@ -8,7 +8,7 @@
 
 Each criterion verifies one or more requirements in [requirements.md](requirements.md). Every criterion has a pass condition that a test can check. Test cases (`TEST-`) are specified in Phase 5 by agent-7; until then each criterion's test status is `PLANNED`.
 
-Where a criterion measures against a target that is still an open question, the criterion says so. It cannot pass until the target is set, and the requirement stays conditional (Phase 0 checkpoint condition 1).
+Operational targets are optional adopter settings with no default (CLM-033). Criteria about them test that EAH measures the value and reports it against the adopter's setting, or as "not set".
 
 ## Catalog
 
@@ -98,7 +98,7 @@ Where a criterion measures against a target that is still an open question, the 
 - Given a correctly configured catalog,
 - when the scheduled interval passes,
 - then the access check runs and records its result.
-- Pass: the check's run history shows runs at the configured interval. The interval must not exceed the freshness target (OQ-700). Until OQ-700 is set, this criterion cannot pass.
+- Pass: the check's run history shows runs at the configured interval, and the configuration check rejects an interval longer than the adopter's freshness target when one is set.
 
 ## Intake and status
 
@@ -449,32 +449,32 @@ Where a criterion measures against a target that is still an open question, the 
 - Verifies: NFR-010
 - Given a publication,
 - when the time until it appears in the catalog is measured,
-- then it is within the freshness target.
-- Pass: measured time is at or below the target in OQ-700. Until OQ-700 is set, this criterion cannot pass.
+- then EAH reports it against the adopter's freshness target.
+- Pass: with a target configured, the report shows the measured time and whether it met the target; with no target, the report shows the measured time and "not set".
 
 ### AC-054: Reconciliation convergence target
 
 - Verifies: NFR-011
 - Given an approved-set change or a drift event,
 - when the time until every organization converges or reports is measured,
-- then it is within the reconciliation target.
-- Pass: measured time is at or below the target in OQ-701. Until OQ-701 is set, this criterion cannot pass.
+- then EAH reports it against the adopter's reconciliation target.
+- Pass: with a target configured, the report shows the measured time and whether it met the target; with no target, it shows the measured time and "not set".
 
 ### AC-055: Availability target
 
 - Verifies: NFR-012
 - Given a measurement period,
 - when catalog and intake availability are measured,
-- then they meet the target.
-- Pass: measured availability is at or above the target in OQ-702. Until OQ-702 is set, this criterion cannot pass.
+- then EAH reports them against the adopter's availability target.
+- Pass: with a target configured, the report shows measured availability and whether it met the target; with no target, it shows the measurement and "not set".
 
 ### AC-056: Recovery from Git
 
 - Verifies: NFR-013
 - Given a recovery drill that rebuilds EAH from its repositories,
 - when the drill runs,
-- then all state is restored, within the RTO and with data loss no greater than the RPO.
-- Pass: the restored state equals the pre-drill state up to the RPO, and the drill time is within the RTO in OQ-703. Until OQ-703 is set, only the first part can pass.
+- then all state is restored, and the drill reports its duration and data loss against the adopter's RTO and RPO.
+- Pass: the restored state equals the pre-drill state up to the reported data loss, and the drill report shows duration and data loss against the configured RTO and RPO, or "not set".
 
 ### AC-057: No external portal or receiver needed
 
@@ -513,8 +513,8 @@ Where a criterion measures against a target that is still an open question, the 
 - Verifies: NFR-020
 - Given the catalog,
 - when it is checked against the adopter's accessibility standard,
-- then it conforms.
-- Pass: an accessibility audit against the standard in OQ-704 reports no failures. Until OQ-704 is set, this criterion cannot pass.
+- then EAH reports the audit result against the adopter's named standard.
+- Pass: with a standard configured, the audit report lists each failure or none; with no standard, the report says "not set".
 
 ## AI-native option
 

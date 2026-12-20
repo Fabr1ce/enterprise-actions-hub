@@ -1,0 +1,38 @@
+# Phase 1 checkpoint record. Owner: agent-2. Schema: specs/data/schemas/checkpoint-record.schema.json
+# Append-only. Never edited after commit; a later decision supersedes it with a new record.
+schema_version: 1
+record_type: checkpoint-record
+stage: phase-1
+gate: checkpoint
+candidate_commit: a20bf4159b15e77ea751f51b6a29b8cefa28aee2
+approver:
+  identity: Fabr1ce
+  role: human-project-owner
+decision: APPROVED_WITH_CONDITIONS
+decided_at: "2026-12-20T03:23:51Z"
+approved_scope:
+  - "Phase 1 product baseline at the candidate commit (CLM-701): PRD, personas, user journeys, requirements FR-001 to FR-037 and NFR-001 to NFR-023, acceptance criteria AC-001 to AC-070, and success metrics."
+  - "MVP boundary (CLM-700)."
+  - "AI-native option design (CLM-703)."
+  - "Organization inventory, organization names, and App ownership as adopter configuration (CLM-027)."
+conditions:
+  - "Operational and adoption targets are optional adopter settings with no default (CLM-033). The affected requirements, acceptance criteria, PRD section 10, and success metrics are updated to that effect in the commit that records this decision."
+  - "Phase 2 must answer OQ-707 from the official documentation before its catalog access design becomes normative."
+  - "The Phase 0 conditions continue to apply: unanswered open questions stay blocking, and later phases assume nothing beyond recorded decisions."
+blocking_decisions:
+  - {item_id: CLM-027, decision: non-blocking, rationale: "Confirmed by the project owner."}
+  - {item_id: CLM-700, decision: non-blocking, rationale: "Approved by the project owner."}
+  - {item_id: CLM-701, decision: non-blocking, rationale: "Approved by the project owner."}
+  - {item_id: CLM-702, decision: non-blocking, rationale: "Superseded by CLM-033: targets are adopter settings."}
+  - {item_id: CLM-703, decision: non-blocking, rationale: "Approved by the project owner."}
+  - {item_id: OQ-707, decision: non-blocking, rationale: "Confirmed non-blocking for Phase 1; Phase 2 answers it."}
+approval_message:
+  reference: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, user message answering the Phase 1 checkpoint items 1 to 7. The approver did not list conditions; the conditions above restate the approver's own answers to items 6 and 7 and the standing Phase 0 conditions."
+  timestamp: "2026-12-20T03:23:51Z"
+  digest: "sha256:b60d95be52cfae680be5788ead6923cfc66391eed1645c732bc128ca92f4cdd0"
+  excerpt: "1. Approve with conditions, 2. yes, 3. Approve, 4. Approve, 5. confirmed, 6. Agree, 7. confirmed"
+approval_lineage:
+  - {stage: phase-0, record: specs/approvals/phase-0-r1.yaml, commit: 371a4e8bee51c6f13936700461a8f2cf31cfb3ce}
+supersedes: null
+recorded_by: agent-2
+final_readiness_at_decision: NO-GO

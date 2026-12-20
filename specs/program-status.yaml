@@ -5,24 +5,25 @@
 schema_version: 1
 record_type: program-status
 program: enterprise-actions-hub-specification
-updated_at: "2026-12-20T00:45:58Z"
+updated_at: "2026-12-20T03:23:51Z"
 current_stage: phase-1
-stage_state: awaiting-checkpoint
-latest_candidate_commit: null
-latest_approved_commit: 371a4e8bee51c6f13936700461a8f2cf31cfb3ce
+stage_state: approved-with-conditions
+latest_candidate_commit: a20bf4159b15e77ea751f51b6a29b8cefa28aee2
+latest_approved_commit: a20bf4159b15e77ea751f51b6a29b8cefa28aee2
 approval_lineage:
   - {stage: phase-0, record: specs/approvals/phase-0.yaml, commit: 52cbdea1d8dc48dafcbea14a5f467afda7b20be7, decision: APPROVED_WITH_CONDITIONS}
   - {stage: phase-0, record: specs/approvals/phase-0-r1.yaml, commit: 371a4e8bee51c6f13936700461a8f2cf31cfb3ce, decision: APPROVED_WITH_CONDITIONS}
-blockers: [CLM-027, CLM-700, CLM-701, CLM-702, CLM-703]
+  - {stage: phase-1, record: specs/approvals/phase-1.yaml, commit: a20bf4159b15e77ea751f51b6a29b8cefa28aee2, decision: APPROVED_WITH_CONDITIONS}
+blockers: []
 active_changes: []
 next_permitted_action:
-  action: human-checkpoint-decision
-  stage: phase-1
-  description: "STOP. The human project owner decides the Phase 1 checkpoint on the candidate commit (product baseline): APPROVED, APPROVED_WITH_CONDITIONS, REJECTED, or BLOCKED, and confirms or changes CLM-027, CLM-700, CLM-701, CLM-703, and the blocking classification of CLM-702 and OQ-700 to OQ-708. No agent may start Phase 2 before that decision. The repository is pushed to the public remote Fabr1ce/enterprise-actions-hub (CLM-031); pushing is not approval."
+  action: execute-stage
+  stage: phase-2
+  description: "Phase 1 was approved with conditions (specs/approvals/phase-1.yaml). Phase 2 (architecture and GitHub platform) may start when the project owner says so. Conditions: targets are adopter settings (CLM-033); Phase 2 answers OQ-707; the Phase 0 conditions still apply."
 final_readiness: NO-GO
 implementation_authorization:
   authorized: false
   authorized_sha: null
   repositories: []
   record: null
-human_decisions: [CLM-001, CLM-002, CLM-003, CLM-004, CLM-005, CLM-020, CLM-021, CLM-022, CLM-023, CLM-024, CLM-025, CLM-026, CLM-028, CLM-029, CLM-030, CLM-031, CLM-032]
+human_decisions: [CLM-001, CLM-002, CLM-003, CLM-004, CLM-005, CLM-020, CLM-021, CLM-022, CLM-023, CLM-024, CLM-025, CLM-026, CLM-028, CLM-029, CLM-030, CLM-031, CLM-032, CLM-033]

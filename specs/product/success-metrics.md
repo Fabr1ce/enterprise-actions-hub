@@ -6,7 +6,7 @@
 - Stage: Phase 1
 - Status: candidate for the Phase 1 checkpoint
 
-These metrics show whether EAH achieves its goals. Each metric has a definition, a formula, and a data source. No target is set here. Targets are open questions until the adopter or the project owner approves them (OQ-705, OQ-706, and the operational targets OQ-700 to OQ-703). Phase 2 must confirm that each data source is available on both GHEC and GHES; a metric whose source is not available on a product is reported as "not measurable" there, never estimated.
+These metrics show whether EAH achieves its goals. Each metric has a definition, a formula, and a data source. No target is set here. Every target is an optional adopter setting with no default (CLM-033); EAH reports each metric against the adopter's target, or as "not set". Phase 2 must confirm that each data source is available on both GHEC and GHES; a metric whose source is not available on a product is reported as "not measurable" there, never estimated.
 
 ## Adoption
 
@@ -15,14 +15,14 @@ These metrics show whether EAH achieves its goals. Each metric has a definition,
 - Definition: share of in-scope organizations that have at least one workflow using an EAH consumption reference.
 - Formula: organizations with at least one reference ÷ in-scope organizations, per month.
 - Data source: code search or repository scans for distribution-plane references. Feasibility at 200 or more organizations is a Phase 2 question.
-- Target: OQ-705.
+- Target: adopter setting.
 
 ### Approved-reference share
 
 - Definition: share of `uses:` references in in-scope repositories that point to an approved artifact pinned by full SHA.
 - Formula: approved, SHA-pinned references ÷ all `uses:` references, per month.
 - Data source: the same repository scan.
-- Target: OQ-705.
+- Target: adopter setting.
 
 ## Governance effectiveness
 
@@ -31,7 +31,7 @@ These metrics show whether EAH achieves its goals. Each metric has a definition,
 - Definition: time from a request's submission to its final decision, by tier.
 - Formula: median and 90th percentile of decision time minus submission time, per tier, per month.
 - Data source: EAH request and decision records (FR-029).
-- Target: OQ-706.
+- Target: adopter setting.
 
 ### Decisions with complete evidence
 
@@ -54,14 +54,14 @@ These metrics show whether EAH achieves its goals. Each metric has a definition,
 - Definition: count of in-scope organizations whose allowed-actions setting differs from the approved set.
 - Formula: count at each reconciliation run, and time each organization stays in drift.
 - Data source: reconciliation reports (FR-023).
-- Target for time in drift: OQ-701.
+- Target for time in drift: the adopter's reconciliation target.
 
 ### Catalog freshness
 
 - Definition: time from publication to the catalog showing the change.
 - Formula: catalog update time minus publication record time, per publication.
 - Data source: publication records and catalog synchronization runs.
-- Target: OQ-700.
+- Target: the adopter's freshness target.
 
 ### Failed runs by cause
 
@@ -84,4 +84,4 @@ These metrics show whether EAH achieves its goals. Each metric has a definition,
 - Definition: time from an upstream advisory for an approved external artifact to the re-assessment decision.
 - Formula: median and 90th percentile per month.
 - Data source: upstream monitoring and decision records (FR-026). Available only once FR-026 is delivered.
-- Target: OQ-706.
+- Target: adopter setting.

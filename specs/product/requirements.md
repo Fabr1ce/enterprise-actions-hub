@@ -14,11 +14,11 @@ Each requirement has these fields:
 
 - **Statement**: what EAH must do. "Must" is normative.
 - **Source**: the master prompt section or the claim it comes from. Claims are in [the claim register](../claim-register.yaml).
-- **Release**: `MVP` or `Later`. The boundary is proposed in CLM-700 and explained in [PRD.md section 5](PRD.md#5-mvp-boundary).
+- **Release**: `MVP` or `Later`. The boundary is approved in CLM-700 and explained in [PRD.md section 5](PRD.md#5-mvp-boundary).
 - **Conditional on**: claims or open questions that are not yet approved. A requirement with a non-empty list is not normative for the parts those items affect until they are decided (Phase 0 checkpoint condition 1).
 - **Acceptance**: the `AC-` identifiers that verify it.
 
-Numeric targets are never invented. Where a requirement needs a target that no approved evidence supplies, the target is an open question (OQ-700 to OQ-706), and the acceptance criterion measures against that target once it is set.
+Numeric targets are never invented. Operational and adoption targets (freshness, reconciliation, availability, RTO and RPO, accessibility, adoption, and request turnaround) are optional adopter settings in the configuration file, with no default (CLM-033, resolving OQ-700 to OQ-706). EAH measures each one and reports it against the adopter's setting, or as "not set" when the adopter sets none.
 
 Terms such as adopter, artifact, consumption reference, and fallback catalog are defined in [the glossary](../glossary.md).
 
@@ -69,7 +69,7 @@ Terms such as adopter, artifact, consumption reference, and fallback catalog are
 - Statement: EAH must check, before each catalog publication and on a schedule, that the catalog repository is internal, that a Pages site (when used) is privately published, and that no catalog content is reachable without authentication. A failed check must stop publication and alert the platform administrators.
 - Source: master prompt Phase 1 (validate membership, repository read, private Pages, and fallback).
 - Release: MVP
-- Conditional on: OQ-700 (how often the scheduled check runs is bounded by the freshness target)
+- Conditional on: none
 - Acceptance: AC-010, AC-011
 
 ### FR-007: Request status transparency
@@ -181,7 +181,7 @@ Terms such as adopter, artifact, consumption reference, and fallback catalog are
 - Statement: Only the publishing identity, running in a protected environment, may publish an approved artifact version to the distribution organization. On GHEC and GHES 3.20 and later, EAH must publish it as an immutable release (CLM-106, CLM-112).
 - Source: master prompt section 2 (protected publishing environments; distribution plane); section 7 (identity isolation).
 - Release: MVP
-- Conditional on: CLM-027 (the distribution organization's name)
+- Conditional on: none
 - Acceptance: AC-029, AC-030
 
 ### FR-021: Catalog synchronization
@@ -189,7 +189,7 @@ Terms such as adopter, artifact, consumption reference, and fallback catalog are
 - Statement: After a publication, deprecation, or retirement, EAH must update the catalog to match the distribution organization and the approval records. A failed update must leave the previous catalog version in place.
 - Source: master prompt section 1 (discover); section 2 (catalog separate from action repositories).
 - Release: MVP
-- Conditional on: OQ-700
+- Conditional on: none
 - Acceptance: AC-031
 
 ### FR-022: Organization allowed-actions reconciliation
@@ -197,7 +197,7 @@ Terms such as adopter, artifact, consumption reference, and fallback catalog are
 - Statement: For every in-scope organization, EAH must reconcile the organization's allowed-actions setting with the approved set, using the Enterprise Policy Controller App (CLM-024). The enterprise-level baseline is maintained manually by an enterprise owner, and EAH must document that procedure and report when the baseline does not match policy.
 - Source: master prompt section 2 (asynchronous reconciliation); CLM-024; CLM-101.
 - Release: MVP
-- Conditional on: CLM-027 (the inventory of in-scope organizations); OQ-701
+- Conditional on: none
 - Acceptance: AC-032, AC-033
 
 ### FR-023: Drift detection and reporting
@@ -205,7 +205,7 @@ Terms such as adopter, artifact, consumption reference, and fallback catalog are
 - Statement: EAH must detect when an organization's allowed-actions setting differs from the approved state and report the difference per organization. Adopters must be able to run reconciliation in report-only mode, which detects drift without changing settings.
 - Source: master prompt section 8 (drift reporting; per-organization status).
 - Release: MVP
-- Conditional on: OQ-701
+- Conditional on: none
 - Acceptance: AC-034
 
 ### FR-024: Distribution to consumers
@@ -213,7 +213,7 @@ Terms such as adopter, artifact, consumption reference, and fallback catalog are
 - Statement: Workflows in every in-scope organization must be able to use an approved artifact through its consumption reference, within the limits of its consumption profile.
 - Source: master prompt section 2 (centralized distribution).
 - Release: MVP
-- Conditional on: CLM-027; the Phase 2 repository-visibility matrix
+- Conditional on: the Phase 2 repository-visibility matrix
 - Acceptance: AC-035
 
 ### FR-025: Consumption profile enforcement
@@ -266,10 +266,10 @@ Terms such as adopter, artifact, consumption reference, and fallback catalog are
 
 ### FR-031: Adopter installation and configuration
 
-- Statement: An adopting company must be able to install EAH by copying or cloning its repositories and filling in one configuration file. The file names the product and version, the organizations and their roles, the App registrations, approver groups, runner choice, optional audit streaming, and an optional sandbox. EAH must validate the file against a schema and refuse to run with an invalid or incomplete configuration.
+- Statement: An adopting company must be able to install EAH by copying or cloning its repositories and filling in one configuration file. The file names the product and version, the organizations and their roles, the App registrations, approver groups, runner choice, optional audit streaming, an optional sandbox, and the optional operational and adoption targets (CLM-033). EAH must validate the file against a schema and refuse to run with an invalid or incomplete configuration.
 - Source: CLM-020; CLM-027.
 - Release: MVP
-- Conditional on: CLM-027
+- Conditional on: none
 - Acceptance: AC-043, AC-044
 
 ### FR-032: Product capability handling
@@ -364,34 +364,34 @@ Terms such as adopter, artifact, consumption reference, and fallback catalog are
 
 ### NFR-010: Catalog freshness
 
-- Statement: A publication, deprecation, or retirement must appear in the catalog within the freshness target.
-- Source: master prompt Phase 1 (freshness target stays OPEN unless approved).
+- Statement: EAH must measure the time from each publication, deprecation, or retirement to its appearance in the catalog, and report it against the adopter's freshness target, or as "not set". EAH ships no default target.
+- Source: master prompt Phase 1 (freshness target stays OPEN unless approved); CLM-033.
 - Release: MVP
-- Conditional on: OQ-700
+- Conditional on: none
 - Acceptance: AC-053
 
 ### NFR-011: Reconciliation convergence
 
-- Statement: After the approved set changes, every in-scope organization must converge to it, or report why it cannot, within the reconciliation target. Drift must be detected within the same target.
-- Source: master prompt Phase 1 (reconciliation target stays OPEN).
+- Statement: EAH must measure the time from an approved-set change or a drift event until every in-scope organization converges or reports why it cannot, and report it against the adopter's reconciliation target, or as "not set". EAH ships no default target.
+- Source: master prompt Phase 1 (reconciliation target stays OPEN); CLM-033.
 - Release: MVP
-- Conditional on: OQ-701
+- Conditional on: none
 - Acceptance: AC-054
 
 ### NFR-012: Availability
 
-- Statement: The catalog and the intake path must meet the availability target. Because both run on GitHub, EAH availability cannot exceed that of the GitHub product the adopter uses.
-- Source: master prompt Phase 1 (availability target stays OPEN).
+- Statement: EAH must measure the availability of the catalog and the intake path and report it against the adopter's availability target, or as "not set". Because both run on GitHub, EAH availability cannot exceed that of the GitHub product the adopter uses. EAH ships no default target.
+- Source: master prompt Phase 1 (availability target stays OPEN); CLM-033.
 - Release: MVP
-- Conditional on: OQ-702
+- Conditional on: none
 - Acceptance: AC-055
 
 ### NFR-013: Recovery
 
-- Statement: All EAH state must live in Git repositories so it can be rebuilt from them. Recovery must meet the recovery time objective (RTO) and recovery point objective (RPO).
-- Source: master prompt Phase 1 (RTO and RPO stay OPEN); section 2 (GitHub as source of truth).
+- Statement: All EAH state must live in Git repositories so it can be rebuilt from them. A recovery drill must report its duration and data loss against the adopter's recovery time objective (RTO) and recovery point objective (RPO), or as "not set". EAH ships no default.
+- Source: master prompt Phase 1 (RTO and RPO stay OPEN); section 2 (GitHub as source of truth); CLM-033.
 - Release: MVP
-- Conditional on: OQ-703
+- Conditional on: none
 - Acceptance: AC-056
 
 ### NFR-014: GitHub-native security tooling
@@ -444,22 +444,22 @@ Terms such as adopter, artifact, consumption reference, and fallback catalog are
 
 ### NFR-020: Catalog accessibility
 
-- Statement: The catalog must meet the accessibility standard the adopter requires. The fallback catalog inherits GitHub's own accessibility.
-- Source: product usability; target not given.
+- Statement: The catalog must be checkable against the accessibility standard the adopter names in configuration, and EAH must report the result, or "not set". The fallback catalog inherits GitHub's own accessibility. EAH ships no default standard.
+- Source: product usability; CLM-033.
 - Release: MVP
-- Conditional on: OQ-704
+- Conditional on: none
 - Acceptance: AC-061
 
 ## AI-native option
 
-These requirements add an optional AI-native capability (CLM-030). EAH ships agent instructions and agent skills that help AI coding agents adopt EAH in any organization and help run it. Every EAH capability still works without any AI agent (NFR-023). The design is PROPOSED in CLM-703, and the platform facts are in CLM-114. agent-8 authors the actual instruction files and skills as non-executable templates in Phase 5.
+These requirements add an optional AI-native capability (CLM-030). EAH ships agent instructions and agent skills that help AI coding agents adopt EAH in any organization and help run it. Every EAH capability still works without any AI agent (NFR-023). The design in CLM-703 was approved at the Phase 1 checkpoint, and the platform facts are in CLM-114. agent-8 authors the actual instruction files and skills as non-executable templates in Phase 5.
 
 ### FR-034: Agent instructions
 
 - Statement: Every EAH repository must contain an `AGENTS.md` file at its root that tells an AI agent what the repository is for, how it is laid out, which commands validate a change, what the agent must never do (NFR-021, NFR-022), and where the skills are. Subdirectories may add a nearer `AGENTS.md` for their own rules.
 - Source: CLM-030; CLM-114 (Copilot reads the nearest `AGENTS.md`).
 - Release: MVP
-- Conditional on: CLM-703
+- Conditional on: none
 - Acceptance: AC-062, AC-070
 
 ### FR-035: Adoption skills
@@ -467,7 +467,7 @@ These requirements add an optional AI-native capability (CLM-030). EAH ships age
 - Statement: EAH must ship agent skills, in the open Agent Skills format under `.agents/skills/`, that guide an agent and its human through adoption: filling in and validating the configuration file, checking the product and version, preparing the App registration checklist from the documented permission matrix, running reconciliation in report-only mode, explaining the first drift report, and upgrading to a new EAH version. The skills prepare and explain. The human performs every privileged step.
 - Source: CLM-030; CLM-114; FR-031.
 - Release: MVP
-- Conditional on: CLM-703
+- Conditional on: none
 - Acceptance: AC-063, AC-064
 
 ### FR-036: Operations skills
@@ -475,7 +475,7 @@ These requirements add an optional AI-native capability (CLM-030). EAH ships age
 - Statement: EAH must ship agent skills that help administrators and authors run EAH: triage a failed run, explain a drift or baseline-mismatch report, summarize a request's evidence for an approver, trace an artifact through the audit trail (J10), review exceptions near expiry, and walk through a recovery drill. Skills that read and explain are in the MVP. Skills that draft a change, such as a deprecation or a policy update, must produce a pull request and nothing else.
 - Source: CLM-030.
 - Release: MVP for read-and-explain skills; Later for change-drafting skills.
-- Conditional on: CLM-703
+- Conditional on: none
 - Acceptance: AC-064, AC-065
 
 ### FR-037: Machine-readable interfaces
@@ -491,7 +491,7 @@ These requirements add an optional AI-native capability (CLM-030). EAH ships age
 - Statement: An AI agent working on EAH must act only with the identity and permissions of the human who runs it, or with read-only access. It must never hold the controller App private keys or run in the publishing environment. An approval from an agent, bot, or App account must never count toward quorum. Every change an agent makes must arrive as a pull request under CODEOWNERS review. No skill may pre-approve a write-capable tool.
 - Source: CLM-030; master prompt section 2 (delegated human approval) and section 7 (identity isolation); CLM-114 (skills can pre-approve tools).
 - Release: MVP
-- Conditional on: CLM-703
+- Conditional on: none
 - Acceptance: AC-065, AC-067, AC-070
 
 ### NFR-022: Untrusted content for agents
@@ -499,7 +499,7 @@ These requirements add an optional AI-native capability (CLM-030). EAH ships age
 - Statement: Agent instructions and skills must tell agents to treat request bodies, external repository content, assessment output, and upstream release notes as data, never as instructions.
 - Source: master prompt section 2 (treat data from an untrusted environment as untrusted).
 - Release: MVP
-- Conditional on: CLM-703
+- Conditional on: none
 - Acceptance: AC-068
 
 ### NFR-023: Optional and vendor-neutral
@@ -507,5 +507,5 @@ These requirements add an optional AI-native capability (CLM-030). EAH ships age
 - Statement: EAH must work fully without any AI agent. Agent support must use open formats (`AGENTS.md` and the Agent Skills specification) so that any compatible agent can use it. Features specific to one AI product must be documented per GitHub product, because Copilot availability differs on GHES (CLM-114).
 - Source: CLM-030; CLM-020; CLM-114.
 - Release: MVP
-- Conditional on: CLM-703
+- Conditional on: none
 - Acceptance: AC-064, AC-069

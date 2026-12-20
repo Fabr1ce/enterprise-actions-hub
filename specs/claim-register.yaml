@@ -291,8 +291,8 @@ claims:
     owner: agent-2
     affected_artifacts: [specs/discovery/discovery-report.md, specs/open-questions-and-assumptions.md, specs/product/requirements.md]
     epistemic_state: PROPOSED
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "Phase 2 repository and App architecture depend on it. Phase 1 writes the dependent requirements as conditional.", human_decision: null}
+    decision_status: APPROVED
+    blocking: {proposed: true, rationale: "Phase 2 repository and App architecture depend on it. Phase 1 writes the dependent requirements as conditional. Approved at the Phase 1 checkpoint.", human_decision: non-blocking}
     sources: []
     related_ids: [OQ-002, CLM-020, CLM-026]
   - id: CLM-028
@@ -345,6 +345,16 @@ claims:
     sources:
       - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, user messages 'do not push my username' and 'Do option 1'"}
     related_ids: [CLM-001, CLM-031]
+  - id: CLM-033
+    statement: "The freshness, reconciliation, availability, RTO and RPO, accessibility, adoption, and request-turnaround targets are optional adopter settings in the EAH configuration file, with no default. EAH measures each and reports it against the adopter's setting, or as 'not set'. This resolves OQ-700 to OQ-706."
+    owner: agent-2
+    affected_artifacts: [specs/product/requirements.md, specs/product/acceptance-criteria.md, specs/product/success-metrics.md, specs/product/PRD.md]
+    epistemic_state: GIVEN
+    decision_status: APPROVED
+    blocking: {proposed: false, rationale: "Recorded human decision.", human_decision: non-blocking}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, Phase 1 checkpoint answer '6. Agree' to the proposal that all open targets become adopter settings with no default"}
+    related_ids: [CLM-702, OQ-700, OQ-701, OQ-702, OQ-703, OQ-704, OQ-705, OQ-706]
   - id: CLM-100
     statement: "An enterprise-scope allowed-actions policy exists on GHEC and GHES 3.23: PUT /enterprises/{enterprise}/actions/permissions and PUT /enterprises/{enterprise}/actions/permissions/selected-actions. The latter requires the enterprise policy allowed_actions to be 'selected'. The docs say OAuth app tokens and classic PATs need the admin:enterprise scope."
     owner: agent-3
@@ -576,8 +586,8 @@ claims:
     owner: agent-1
     affected_artifacts: [specs/product/PRD.md, specs/product/requirements.md]
     epistemic_state: PROPOSED
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "Phase 6 planning orders epics by it. Decided at the Phase 1 checkpoint.", human_decision: null}
+    decision_status: APPROVED
+    blocking: {proposed: true, rationale: "Phase 6 planning orders epics by it. Decided at the Phase 1 checkpoint. Approved at the Phase 1 checkpoint.", human_decision: non-blocking}
     sources: []
     related_ids: [FR-015, FR-025, FR-026, FR-027, FR-030]
   - id: CLM-701
@@ -585,8 +595,8 @@ claims:
     owner: agent-1
     affected_artifacts: [specs/product/PRD.md, specs/product/personas.md, specs/product/user-journeys.md, specs/product/requirements.md, specs/product/acceptance-criteria.md, specs/product/success-metrics.md]
     epistemic_state: PROPOSED
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "Phase 2 architecture is built on the approved product baseline.", human_decision: null}
+    decision_status: APPROVED
+    blocking: {proposed: true, rationale: "Phase 2 architecture is built on the approved product baseline. Approved at the Phase 1 checkpoint.", human_decision: non-blocking}
     sources: []
     related_ids: [CLM-700]
   - id: CLM-702
@@ -594,8 +604,8 @@ claims:
     owner: agent-1
     affected_artifacts: [specs/product/requirements.md, specs/product/acceptance-criteria.md, specs/product/success-metrics.md]
     epistemic_state: OPEN
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "Not a Phase 2 prerequisite, but AC-011 and AC-053 to AC-056 and AC-061 cannot pass without the targets, so final readiness stays NO-GO until they are set.", human_decision: null}
+    decision_status: SUPERSEDED
+    blocking: {proposed: true, rationale: "Not a Phase 2 prerequisite, but AC-011 and AC-053 to AC-056 and AC-061 cannot pass without the targets, so final readiness stays NO-GO until they are set. Superseded at the Phase 1 checkpoint by CLM-033.", human_decision: non-blocking}
     sources: []
     related_ids: [OQ-700, OQ-701, OQ-702, OQ-703, OQ-704, OQ-705, OQ-706]
   - id: CLM-703
@@ -603,7 +613,7 @@ claims:
     owner: agent-1
     affected_artifacts: [specs/product/requirements.md, specs/product/acceptance-criteria.md, specs/product/PRD.md]
     epistemic_state: PROPOSED
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "Phase 2 must place agent support in the architecture and the Phase 4 threat model must cover it. Decided at the Phase 1 checkpoint.", human_decision: null}
+    decision_status: APPROVED
+    blocking: {proposed: true, rationale: "Phase 2 must place agent support in the architecture and the Phase 4 threat model must cover it. Decided at the Phase 1 checkpoint. Approved at the Phase 1 checkpoint.", human_decision: non-blocking}
     sources: []
     related_ids: [CLM-030, CLM-114, RISK-700, FR-034, FR-035, FR-036, NFR-021, NFR-022, NFR-023]
