@@ -3,14 +3,16 @@ schema_version: 1
 record_type: evidence-manifest
 stage: phase-1
 candidate_commit: null
-inputs_tree_digest: sha256:064615ff0bbfb3961ecb1446764912423902fed1668a366f5c0d7723b24d5b63
+inputs_tree_digest: sha256:c2c58fcd2c83f8a1c86e9362363e8e2619735d224874d924a4a8f45db0176f41
 consolidated_by: agent-7
-created_at: '2026-12-20T00:29:33Z'
+created_at: '2026-12-20T00:49:41Z'
 coverage:
-  description: 'Phase 1 candidate: product baseline (PRD, personas, journeys, 37 FR and 23 NFR requirements including the AI-native option, 70 acceptance criteria, success metrics), post-checkpoint decisions, license, Phase 1 claims, open questions, and risks.'
+  description: 'Phase 1 candidate after the owner-authorized history redaction (CLM-032): product baseline including the AI-native option, license, superseding Phase 0 checkpoint record, and the consistency-checker change for superseded records.'
   artifacts:
   - specs/product
   - LICENSE
+  - specs/approvals
+  - tools
   - specs/claim-register.yaml
   - specs/open-questions-and-assumptions.md
   - specs/risk-register.md
@@ -21,27 +23,27 @@ required_checks:
 - check: validator-unit-tests
   status: pass
   evid_refs:
-  - EVID-018
+  - EVID-025
 - check: schema-metaschema
   status: pass
   evid_refs:
-  - EVID-019
+  - EVID-026
 - check: schema-fixtures
   status: pass
   evid_refs:
-  - EVID-020
+  - EVID-027
 - check: internal-links
   status: pass
   evid_refs:
-  - EVID-021
+  - EVID-028
 - check: mermaid
   status: pass
   evid_refs:
-  - EVID-022
+  - EVID-029
 - check: consistency
   status: pass
   evid_refs:
-  - EVID-023
+  - EVID-030
 - check: policy-vectors
   status: not-applicable
   evid_refs: []
@@ -51,12 +53,12 @@ required_checks:
   evid_refs: []
   reason: Volatile documentation and repository evidence is recorded as dated SHA-256 digests in specs/claim-register.yaml, not as a deterministic link check.
 evid_refs:
-- EVID-018
-- EVID-019
-- EVID-020
-- EVID-021
-- EVID-022
-- EVID-023
+- EVID-025
+- EVID-026
+- EVID-027
+- EVID-028
+- EVID-029
+- EVID-030
 aggregate_result: pass-with-gaps
 gaps:
 - check: policy-vectors

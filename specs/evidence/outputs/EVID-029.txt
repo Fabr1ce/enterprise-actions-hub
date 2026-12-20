@@ -1,0 +1,4 @@
+PASS specs/discovery/discovery-report.md diagram 1
+PASS specs/product/PRD.md diagram 1
+PASS specs/product/user-journeys.md diagram 1
+checked 3 mermaid diagrams, 0 failed

@@ -1,0 +1,22 @@
+id: EVID-029
+schema_version: 1
+record_type: evidence-record
+stage: phase-1
+check: mermaid
+tool:
+  name: tools/validate/mermaid_check.py (@mermaid-js/mermaid-cli)
+  version: 12.2.0
+command: .venv/bin/python -m validate.mermaid_check
+inputs:
+  tree_digest: sha256:c2c58fcd2c83f8a1c86e9362363e8e2619735d224874d924a4a8f45db0176f41
+  paths:
+  - '**/*.md'
+artifact_refs:
+- '**/*.md'
+requirement_refs: []
+started_at: '2026-12-20T00:48:22Z'
+finished_at: '2026-12-20T00:48:56Z'
+result: pass
+exit_code: 0
+output_digest: sha256:5337e27f039ee2e4018eb2e47cc6f78c21236b209eea3f2fd193a5a7f2d4ec88
+output_location: specs/evidence/outputs/EVID-029.txt

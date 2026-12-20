@@ -640,9 +640,19 @@ def check_gates(ctx: Ctx) -> dict:
         errors.append("latest_approved_commit does not match the last approving lineage entry")
     if not approving and st.get("latest_approved_commit"):
         errors.append("latest_approved_commit is set but no approving lineage exists")
-    for a in approvals(ctx):
+    records = {rel: d for rel, d in ctx.glob("specs/approvals/*.yaml").items() if isinstance(d, dict)}
+    superseded = set()
+    for rel, a in records.items():
+        target = a.get("supersedes")
+        if target:
+            if target not in records:
+                errors.append(f"{rel} supersedes {target}, which is not a checkpoint record")
+            superseded.add(target)
+    for rel, a in records.items():
         sha = a.get("candidate_commit", "")
-        if sha and not _commit_exists(ctx.root, sha):
+        # A superseded record keeps its original SHA (append-only), which may be absent after an
+        # authorized history rewrite; the superseding record must name a commit that exists.
+        if sha and rel not in superseded and not _commit_exists(ctx.root, sha):
             errors.append(f"approval for {a.get('stage')} names unknown commit {sha}")
     return result("gates", errors)
 

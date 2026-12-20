@@ -5,13 +5,14 @@
 schema_version: 1
 record_type: program-status
 program: enterprise-actions-hub-specification
-updated_at: "2026-12-20T00:24:19Z"
+updated_at: "2026-12-20T00:45:58Z"
 current_stage: phase-1
 stage_state: awaiting-checkpoint
 latest_candidate_commit: null
-latest_approved_commit: 52cbdea1d8dc48dafcbea14a5f467afda7b20be7
+latest_approved_commit: 371a4e8bee51c6f13936700461a8f2cf31cfb3ce
 approval_lineage:
   - {stage: phase-0, record: specs/approvals/phase-0.yaml, commit: 52cbdea1d8dc48dafcbea14a5f467afda7b20be7, decision: APPROVED_WITH_CONDITIONS}
+  - {stage: phase-0, record: specs/approvals/phase-0-r1.yaml, commit: 371a4e8bee51c6f13936700461a8f2cf31cfb3ce, decision: APPROVED_WITH_CONDITIONS}
 blockers: [CLM-027, CLM-700, CLM-701, CLM-702, CLM-703]
 active_changes: []
 next_permitted_action:
@@ -24,4 +25,4 @@ implementation_authorization:
   authorized_sha: null
   repositories: []
   record: null
-human_decisions: [CLM-001, CLM-002, CLM-003, CLM-004, CLM-005, CLM-020, CLM-021, CLM-022, CLM-023, CLM-024, CLM-025, CLM-026, CLM-028, CLM-029, CLM-030, CLM-031]
+human_decisions: [CLM-001, CLM-002, CLM-003, CLM-004, CLM-005, CLM-020, CLM-021, CLM-022, CLM-023, CLM-024, CLM-025, CLM-026, CLM-028, CLM-029, CLM-030, CLM-031, CLM-032]

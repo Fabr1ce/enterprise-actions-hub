@@ -521,3 +521,49 @@ def test_entry_copy_isolated():
     b = copy.deepcopy(a)
     b["owner"] = "agent-3"
     assert a["owner"] == "agent-2"
+
+
+# ---- superseded checkpoint records -----------------------------------------
+def _git_commit(root: Path) -> str:
+    import subprocess
+    run = lambda *a: subprocess.run(["git", "-C", str(root), *a], check=True, capture_output=True, text=True)
+    run("init", "-q")
+    run("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "--allow-empty", "-m", "x")
+    return run("rev-parse", "HEAD").stdout.strip()
+
+
+def _approval(candidate: str, supersedes=None) -> dict:
+    return {
+        "schema_version": 1, "record_type": "checkpoint-record", "stage": "phase-0", "gate": "checkpoint",
+        "candidate_commit": candidate, "approver": {"identity": "owner", "role": "human-project-owner"},
+        "decision": "APPROVED", "decided_at": TS, "approved_scope": ["all"], "conditions": [],
+        "blocking_decisions": [], "approval_message": {"reference": "m", "timestamp": TS,
+                                                       "digest": "sha256:" + "0" * 64, "excerpt": "ok"},
+        "approval_lineage": [], "supersedes": supersedes, "recorded_by": "agent-2",
+        "final_readiness_at_decision": "NO-GO",
+    }
+
+
+def test_approval_naming_unknown_commit_fails(tree):
+    tree.build()
+    _git_commit(tree.root)
+    tree.extra_files["specs/approvals/phase-0.yaml"] = dump(_approval("1" * 40))
+    tree.build()
+    assert any("unknown commit" in d for r in failures(tree.root, "gates") for d in r["details"])
+
+
+def test_superseded_approval_may_name_commit_absent_from_history(tree):
+    tree.build()
+    head = _git_commit(tree.root)
+    tree.extra_files["specs/approvals/phase-0.yaml"] = dump(_approval("1" * 40))
+    tree.extra_files["specs/approvals/phase-0-r1.yaml"] = dump(_approval(head, "specs/approvals/phase-0.yaml"))
+    tree.build()
+    assert not any("unknown commit" in d for r in failures(tree.root, "gates") for d in r["details"])
+
+
+def test_superseding_approval_must_name_existing_record(tree):
+    tree.build()
+    head = _git_commit(tree.root)
+    tree.extra_files["specs/approvals/phase-0-r1.yaml"] = dump(_approval(head, "specs/approvals/missing.yaml"))
+    tree.build()
+    assert any("supersedes" in d for r in failures(tree.root, "gates") for d in r["details"])

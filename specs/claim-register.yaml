@@ -335,6 +335,16 @@ claims:
     sources:
       - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, user messages 'let's push when possible' and 'you got the repository right, public, apache license'"}
     related_ids: [CLM-002, CLM-029, OQ-708]
+  - id: CLM-032
+    statement: "Before the first push, the project owner ordered the local history rewritten so that the local username does not become public, overriding the master prompt's no-rewrite rule for this one case. The only change is in specs/claim-register.yaml, where the home directory prefix in CLM-001 was replaced with '~'. Commit mapping: 319ad6aa02eccf6345e72d0e678527dfb0075fa1 to 6f5c0fef14395d4d2ed0778b8edcc2572320bfc0 (bootstrap), 52cbdea1d8dc48dafcbea14a5f467afda7b20be7 to 371a4e8bee51c6f13936700461a8f2cf31cfb3ce (Phase 0 candidate), 9275280c6a655580299d50d04c99b9a3cceb1642 to af156507a7741ded67605fbf4b0270f2c25b1a01 (Phase 0 checkpoint record), 7532e38923e78047e0614b0ba09f8ef72ab7b9b1 to 5b8a9f8f9c30ba969af38408c15aaf3f65e97df8 (first Phase 1 commit). Authors and dates are unchanged. Evidence records inside the rewritten commits keep their original tree digests, which describe the pre-redaction trees; the original history is kept only locally, on the branch local/pre-redaction-history and in a bundle, and is never pushed. specs/approvals/phase-0-r1.yaml supersedes specs/approvals/phase-0.yaml with the same decision on the rewritten commit."
+    owner: agent-2
+    affected_artifacts: [specs/approvals/phase-0.yaml, specs/claim-register.yaml, specs/program-status.yaml]
+    epistemic_state: GIVEN
+    decision_status: APPROVED
+    blocking: {proposed: false, rationale: "Recorded human decision.", human_decision: non-blocking}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, user messages 'do not push my username' and 'Do option 1'"}
+    related_ids: [CLM-001, CLM-031]
   - id: CLM-100
     statement: "An enterprise-scope allowed-actions policy exists on GHEC and GHES 3.23: PUT /enterprises/{enterprise}/actions/permissions and PUT /enterprises/{enterprise}/actions/permissions/selected-actions. The latter requires the enterprise policy allowed_actions to be 'selected'. The docs say OAuth app tokens and classic PATs need the admin:enterprise scope."
     owner: agent-3
