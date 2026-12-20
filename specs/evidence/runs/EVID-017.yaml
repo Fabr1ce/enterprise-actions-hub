@@ -1,0 +1,22 @@
+id: EVID-017
+schema_version: 1
+record_type: evidence-record
+stage: phase-1
+check: internal-links
+tool:
+  name: lychee
+  version: lychee 0.24.2
+command: .venv/bin/lychee --offline --include-fragments --no-progress {markdown}
+inputs:
+  tree_digest: sha256:ff8504c24a7591fc2ee3ccf9266a6708e7f7ed13c7649333b9145795c4c386d0
+  paths:
+  - '**/*.md'
+artifact_refs:
+- '**/*.md'
+requirement_refs: []
+started_at: '2026-12-20T00:09:16Z'
+finished_at: '2026-12-20T00:09:17Z'
+result: pass
+exit_code: 0
+output_digest: sha256:815402dd9a63bd7337b790323f19170a8191fe5c54df04867d79b0108d415971
+output_location: specs/evidence/outputs/EVID-017.txt

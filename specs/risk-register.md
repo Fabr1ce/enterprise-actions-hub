@@ -82,3 +82,13 @@ Each entry lists owner, likelihood and impact (qualitative and PROPOSED until a 
 - Likelihood: high over the program's duration. Impact: medium.
 - Mitigation: Record digests (done). Re-retrieve cited pages before the Phase 2 and Phase 5 checkpoints and flag any claim whose digest changed.
 - Status: open, non-blocking (proposed)
+
+## Phase 1 risks
+
+### RISK-700: AI agents misused against EAH governance
+
+- Owner: agent-1
+- Description: AI agents that follow EAH skills could be steered by text embedded in requests, external repositories, or release notes (prompt injection), or could be run with a privileged identity, and then make or approve changes that bypass governance.
+- Likelihood: medium. Impact: high (ungoverned publication or policy change).
+- Mitigation (PROPOSED in CLM-703): agents act only as the human who runs them or read-only, never hold App keys, never count toward quorum, change things only through reviewed pull requests, and treat external content as data (NFR-021, NFR-022). Agent instruction files are code-owned by administrators and security (AC-070). Phase 4 threat-models agent use.
+- Status: open, non-blocking (proposed)

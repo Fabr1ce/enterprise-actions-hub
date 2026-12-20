@@ -5,23 +5,23 @@
 schema_version: 1
 record_type: program-status
 program: enterprise-actions-hub-specification
-updated_at: "2026-12-19T17:29:06Z"
-current_stage: phase-0
-stage_state: approved-with-conditions
-latest_candidate_commit: 52cbdea1d8dc48dafcbea14a5f467afda7b20be7
+updated_at: "2026-12-20T00:24:19Z"
+current_stage: phase-1
+stage_state: awaiting-checkpoint
+latest_candidate_commit: null
 latest_approved_commit: 52cbdea1d8dc48dafcbea14a5f467afda7b20be7
 approval_lineage:
   - {stage: phase-0, record: specs/approvals/phase-0.yaml, commit: 52cbdea1d8dc48dafcbea14a5f467afda7b20be7, decision: APPROVED_WITH_CONDITIONS}
-blockers: [CLM-016, CLM-105, CLM-111, CLM-112, CLM-202, CLM-204]
+blockers: [CLM-027, CLM-700, CLM-701, CLM-702, CLM-703]
 active_changes: []
 next_permitted_action:
-  action: execute-stage
+  action: human-checkpoint-decision
   stage: phase-1
-  description: "Phase 0 was approved with conditions (specs/approvals/phase-0.yaml). Phase 1 may start when the project owner says so. Conditions: unanswered open questions stay blocking and their requirements are written as conditional; CLM-013 (replace) and OQ-100 option D are decided, with ADRs in Phase 2; Phase 1 assumes nothing beyond CLM-020 to CLM-025."
+  description: "STOP. The human project owner decides the Phase 1 checkpoint on the candidate commit (product baseline): APPROVED, APPROVED_WITH_CONDITIONS, REJECTED, or BLOCKED, and confirms or changes CLM-027, CLM-700, CLM-701, CLM-703, and the blocking classification of CLM-702 and OQ-700 to OQ-708. No agent may start Phase 2 before that decision. The repository is pushed to the public remote Fabr1ce/enterprise-actions-hub (CLM-031); pushing is not approval."
 final_readiness: NO-GO
 implementation_authorization:
   authorized: false
   authorized_sha: null
   repositories: []
   record: null
-human_decisions: [CLM-001, CLM-002, CLM-003, CLM-004, CLM-005, CLM-020, CLM-021, CLM-022, CLM-023, CLM-024, CLM-025]
+human_decisions: [CLM-001, CLM-002, CLM-003, CLM-004, CLM-005, CLM-020, CLM-021, CLM-022, CLM-023, CLM-024, CLM-025, CLM-026, CLM-028, CLM-029, CLM-030, CLM-031]

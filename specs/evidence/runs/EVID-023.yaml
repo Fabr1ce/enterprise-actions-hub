@@ -1,0 +1,22 @@
+id: EVID-023
+schema_version: 1
+record_type: evidence-record
+stage: phase-1
+check: consistency
+tool:
+  name: tools/validate/consistency.py
+  version: consistency v1; jsonschema 4.26.0 ruamel.yaml 0.19.1
+command: .venv/bin/python -m validate.consistency .
+inputs:
+  tree_digest: sha256:064615ff0bbfb3961ecb1446764912423902fed1668a366f5c0d7723b24d5b63
+  paths:
+  - .
+artifact_refs:
+- .
+requirement_refs: []
+started_at: '2026-12-20T00:28:55Z'
+finished_at: '2026-12-20T00:29:29Z'
+result: pass
+exit_code: 0
+output_digest: sha256:fe155aa1fdfa6b379d05d38e7051f537af195b5386a6bfce1bcaf152765ad118
+output_location: specs/evidence/outputs/EVID-023.txt

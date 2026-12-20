@@ -1,0 +1,22 @@
+id: EVID-020
+schema_version: 1
+record_type: evidence-record
+stage: phase-1
+check: schema-fixtures
+tool:
+  name: tools/validate/schema_fixtures.py (jsonschema, ruamel.yaml)
+  version: jsonschema 4.26.0 ruamel.yaml 0.19.1
+command: .venv/bin/python -m validate.schema_fixtures specs/data/schemas
+inputs:
+  tree_digest: sha256:064615ff0bbfb3961ecb1446764912423902fed1668a366f5c0d7723b24d5b63
+  paths:
+  - specs/data/schemas
+artifact_refs:
+- specs/data/schemas
+requirement_refs: []
+started_at: '2026-12-20T00:27:39Z'
+finished_at: '2026-12-20T00:27:48Z'
+result: pass
+exit_code: 0
+output_digest: sha256:b48a32e4c561ba3b5901c908086a92e3e8415c38dc3c301e8f2ce9affb414a64
+output_location: specs/evidence/outputs/EVID-020.txt

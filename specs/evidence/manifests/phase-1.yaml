@@ -1,0 +1,73 @@
+id: MANIFEST-PHASE-1
+schema_version: 1
+record_type: evidence-manifest
+stage: phase-1
+candidate_commit: null
+inputs_tree_digest: sha256:064615ff0bbfb3961ecb1446764912423902fed1668a366f5c0d7723b24d5b63
+consolidated_by: agent-7
+created_at: '2026-12-20T00:29:33Z'
+coverage:
+  description: 'Phase 1 candidate: product baseline (PRD, personas, journeys, 37 FR and 23 NFR requirements including the AI-native option, 70 acceptance criteria, success metrics), post-checkpoint decisions, license, Phase 1 claims, open questions, and risks.'
+  artifacts:
+  - specs/product
+  - LICENSE
+  - specs/claim-register.yaml
+  - specs/open-questions-and-assumptions.md
+  - specs/risk-register.md
+  - specs/glossary.md
+  - specs/program-status.yaml
+  - specs/artifact-registry.yaml
+required_checks:
+- check: validator-unit-tests
+  status: pass
+  evid_refs:
+  - EVID-018
+- check: schema-metaschema
+  status: pass
+  evid_refs:
+  - EVID-019
+- check: schema-fixtures
+  status: pass
+  evid_refs:
+  - EVID-020
+- check: internal-links
+  status: pass
+  evid_refs:
+  - EVID-021
+- check: mermaid
+  status: pass
+  evid_refs:
+  - EVID-022
+- check: consistency
+  status: pass
+  evid_refs:
+  - EVID-023
+- check: policy-vectors
+  status: not-applicable
+  evid_refs: []
+  reason: No policy engine or policy rules exist until Phase 3.
+- check: external-links
+  status: not-applicable
+  evid_refs: []
+  reason: Volatile documentation and repository evidence is recorded as dated SHA-256 digests in specs/claim-register.yaml, not as a deterministic link check.
+evid_refs:
+- EVID-018
+- EVID-019
+- EVID-020
+- EVID-021
+- EVID-022
+- EVID-023
+aggregate_result: pass-with-gaps
+gaps:
+- check: policy-vectors
+  status: not-applicable
+  reason: No policy engine or policy rules exist until Phase 3.
+  blocking: false
+- check: external-links
+  status: not-applicable
+  reason: Volatile documentation and repository evidence is recorded as dated SHA-256 digests in specs/claim-register.yaml, not as a deterministic link check.
+  blocking: false
+reviewer:
+  role: agent-7
+  independent: false
+  note: Assembled in the authoring session by the Agent 7 role. Not an independent review.

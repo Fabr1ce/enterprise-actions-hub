@@ -48,6 +48,19 @@ entries:
     final_owner: agent-8
     final_phase: phase-5
   description: Bootstrap placeholder contribution guide.
+- path: LICENSE
+  kind: file
+  owner: agent-2
+  created_in: phase-1
+  finalized_in: phase-1
+  criticality:
+  - process-critical
+  reviewers:
+  - human-project-owner
+  status: candidate
+  controlling_approval: null
+  proposed_addition: false
+  description: Apache License 2.0 text, chosen by the project owner (CLM-031).
 - path: .gitignore
   kind: file
   owner: agent-7
@@ -280,19 +293,16 @@ entries:
 - path: specs/product
   kind: directory
   owner: agent-1
-  created_in: bootstrap
+  created_in: phase-1
   finalized_in: phase-1
   criticality:
   - standard
   reviewers:
   - agent-2
-  status: placeholder
+  status: candidate
   controlling_approval: null
   proposed_addition: false
-  placeholder:
-    final_owner: agent-1
-    final_phase: phase-1
-  description: Skeleton directory (.gitkeep only) for product specifications.
+  description: Product specifications (Phase 1 candidate).
 - path: specs/product/PRD.md
   kind: file
   owner: agent-1
@@ -302,7 +312,7 @@ entries:
   - standard
   reviewers:
   - agent-2
-  status: planned
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: Product requirements document.
@@ -315,7 +325,7 @@ entries:
   - standard
   reviewers:
   - agent-2
-  status: planned
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: Personas.
@@ -328,7 +338,7 @@ entries:
   - standard
   reviewers:
   - agent-2
-  status: planned
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: User journeys.
@@ -341,7 +351,7 @@ entries:
   - standard
   reviewers:
   - agent-2
-  status: planned
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: FR- and NFR- requirements.
@@ -354,7 +364,7 @@ entries:
   - standard
   reviewers:
   - agent-2
-  status: planned
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: AC- acceptance criteria.
@@ -367,7 +377,7 @@ entries:
   - standard
   reviewers:
   - agent-2
-  status: planned
+  status: candidate
   controlling_approval: null
   proposed_addition: false
   description: Success metrics.

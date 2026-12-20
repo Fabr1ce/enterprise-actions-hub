@@ -24,7 +24,7 @@ Each entry states owner, the question or assumption, why it matters, a proposed 
 - Why it matters: Reconciliation scope, installation strategy, and per-organization failure isolation (CLM-016).
 - Proposed blocking: yes, for Phase 2.
 - Resolution: an inventory (count and names, or an agreed source of truth) and an ownership decision.
-- Status: Still blocking. The checkpoint answer was 'Actions', which needs clarification: it may name the organization that hosts EAH, or mean that organization names are adopter configuration.
+- Status: Answered after the Phase 0 checkpoint: 'Actions' means GitHub Actions (CLM-026). The proposed reading, that organization inventory, organization names, and App ownership are adopter configuration, is CLM-027 and awaits confirmation at the Phase 1 checkpoint. Proposed blocking for Phase 2 only.
 
 ### OQ-003: Identity provider and account model
 
@@ -78,7 +78,7 @@ Each entry states owner, the question or assumption, why it matters, a proposed 
 - Why it matters: The GHES 3.23 docs describe no per-site visibility control (CLM-105).
 - Proposed blocking: yes, but only if OQ-001 resolves to GHES. It closes as not applicable for GHEC.
 - Resolution: the instance configuration from the site administrator.
-- Status: Still blocking for Phase 2. GHES support is required (CLM-020), so this question applies. Until it is answered, GHES deployments use the CLM-014 fallback catalog.
+- Status: Non-blocking. The project owner accepted the fallback after the Phase 0 checkpoint (CLM-028): GHES installs use the CLM-014 fallback catalog until the adopter's site administrator answers this question.
 
 ### OQ-102: Minimum supported GHES version
 
@@ -87,7 +87,7 @@ Each entry states owner, the question or assumption, why it matters, a proposed 
 - Why it matters: Distribution integrity and the feature matrix depend on the oldest supported version. The docs currently list GHES 3.19 to 3.23 as supported.
 - Proposed blocking: yes, for Phase 2.
 - Resolution: approve CLM-112 or name another minimum version.
-- Status: Opened at the Phase 0 checkpoint after GHES support became a requirement (CLM-020).
+- Status: Answered after the Phase 0 checkpoint: GHES 3.20 and later (CLM-112 approved). Non-blocking.
 
 ### OQ-103: Runners for trusted EAH jobs on GHES
 
@@ -96,7 +96,7 @@ Each entry states owner, the question or assumption, why it matters, a proposed 
 - Why it matters: Hosting boundaries in Phase 2 and runner controls in Phase 4.
 - Proposed blocking: yes, for Phase 2.
 - Resolution: approve or change CLM-111.
-- Status: Opened at the Phase 0 checkpoint.
+- Status: Answered after the Phase 0 checkpoint: CLM-111 approved. Non-blocking.
 
 ### OQ-200: Isolated dynamic-assessment sandbox
 
@@ -114,7 +114,90 @@ Each entry states owner, the question or assumption, why it matters, a proposed 
 - Why it matters: Retention periods must not be invented. GitHub's own audit-log retention may not meet requirements (CLM-202).
 - Proposed blocking: yes, for Phase 1 non-functional targets and the Phase 4 audit specification.
 - Resolution: the retention policy and the approved storage location.
-- Status: Still blocking. The project owner asked for a proposal; it is CLM-204, backed by the documented audit-log facts in CLM-203, and awaits a decision.
+- Status: Answered after the Phase 0 checkpoint: the proposal CLM-204 is approved. Non-blocking.
+
+## Phase 1 open questions (agent-1)
+
+### OQ-700: Catalog freshness target
+
+- Owner: agent-1
+- Question: How soon after a publication, deprecation, or retirement must the catalog show it?
+- Why it matters: NFR-010, AC-053, and the access-check interval (AC-011). The master prompt forbids inventing it.
+- Proposed blocking: no for Phase 2; yes for the Phase 7 readiness gate, because AC-011 and AC-053 cannot pass without it.
+- Resolution: the project owner or adopter sets a target, or approves making it an adopter setting with no default.
+- Status: Opened in Phase 1.
+
+### OQ-701: Reconciliation convergence target
+
+- Owner: agent-1
+- Question: How soon after an approved-set change or a drift event must every in-scope organization converge or report?
+- Why it matters: NFR-011, AC-054, and the reconciliation schedule.
+- Proposed blocking: no for Phase 2; yes for the Phase 7 readiness gate.
+- Resolution: as for OQ-700.
+- Status: Opened in Phase 1.
+
+### OQ-702: Availability target
+
+- Owner: agent-1
+- Question: What availability must the catalog and intake path meet, given that they cannot exceed the GitHub product's own availability?
+- Why it matters: NFR-012 and AC-055.
+- Proposed blocking: no for Phase 2; yes for the Phase 7 readiness gate.
+- Resolution: as for OQ-700.
+- Status: Opened in Phase 1.
+
+### OQ-703: Recovery time and recovery point objectives
+
+- Owner: agent-1
+- Question: What RTO and RPO apply to EAH's state in its repositories?
+- Why it matters: NFR-013 and AC-056.
+- Proposed blocking: no for Phase 2; yes for the Phase 7 readiness gate.
+- Resolution: as for OQ-700.
+- Status: Opened in Phase 1.
+
+### OQ-704: Catalog accessibility standard
+
+- Owner: agent-1
+- Question: Which accessibility standard and level must the catalog meet?
+- Why it matters: NFR-020 and AC-061.
+- Proposed blocking: no for Phase 2; yes for the Phase 7 readiness gate.
+- Resolution: the project owner names a standard, or approves making it an adopter setting.
+- Status: Opened in Phase 1.
+
+### OQ-705: Adoption targets
+
+- Owner: agent-1
+- Question: What targets apply to catalog reach and approved-reference share?
+- Why it matters: Success metrics only. No requirement depends on it.
+- Proposed blocking: no.
+- Resolution: the project owner or adopter sets targets, or declares them adopter settings.
+- Status: Opened in Phase 1.
+
+### OQ-706: Request turnaround targets
+
+- Owner: agent-1
+- Question: What decision-time targets apply per tier, and for upstream advisories?
+- Why it matters: Success metrics only.
+- Proposed blocking: no.
+- Resolution: as for OQ-705.
+- Status: Opened in Phase 1.
+
+### OQ-707: Enterprise members without organization membership
+
+- Owner: agent-1
+- Question: Can an enterprise account have members who belong to no organization, in either account model? If so, how do they read the internal catalog repository?
+- Why it matters: FR-004 promises catalog access to every enterprise member, but internal repository read access comes from organization membership (CLM-113).
+- Proposed blocking: no for Phase 1; yes for Phase 2, which must verify it against the official documentation.
+- Resolution: Phase 2 evidence from the official documentation, or a decision to define the audience as organization members.
+- Status: Opened in Phase 1.
+
+### OQ-708: License for adopters
+
+- Owner: agent-1
+- Question: Under which license may companies copy and adapt EAH?
+- Why it matters: CLM-020 makes EAH a reusable solution, and any reused reference code is MIT licensed (CLM-013). A license is needed before EAH is shared outside its first owner.
+- Proposed blocking: no for the specification; yes before the repository is pushed to a public remote.
+- Resolution: the project owner chooses a license.
+- Status: Answered in Phase 1: Apache License 2.0 (CLM-031), in the root LICENSE file. Non-blocking.
 
 ## Assumptions
 

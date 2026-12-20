@@ -21,8 +21,8 @@ claims:
     owner: agent-2
     affected_artifacts: [AGENTS.md]
     epistemic_state: GIVEN
-    decision_status: UNDECIDED
-    blocking: {proposed: false, rationale: "Recorded human decision.", human_decision: null}
+    decision_status: SUPERSEDED
+    blocking: {proposed: false, rationale: "Recorded human decision. Superseded by CLM-031 for the remote and push.", human_decision: null}
     sources:
       - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, user answer '2=a' (local only)"}
     related_ids: []
@@ -184,8 +184,8 @@ claims:
     owner: agent-2
     affected_artifacts: [specs/discovery/discovery-report.md]
     epistemic_state: OPEN
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "Reconciliation scope and the installation strategy depend on it. Kept blocking at the Phase 0 checkpoint: the answer 'Actions' needs clarification.", human_decision: blocking}
+    decision_status: SUPERSEDED
+    blocking: {proposed: true, rationale: "Reconciliation scope and the installation strategy depend on it. Kept blocking at the Phase 0 checkpoint: the answer 'Actions' needs clarification. Answered after the Phase 0 checkpoint; superseded by CLM-026 and CLM-027.", human_decision: non-blocking}
     sources: []
     related_ids: [OQ-002]
   - id: CLM-017
@@ -276,6 +276,65 @@ claims:
     sources:
       - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, Phase 0 checkpoint answers, 'q200 - no but the option to use should be there'"}
     related_ids: [OQ-200, CLM-201]
+  - id: CLM-026
+    statement: "In the project owner's answer to OQ-002, 'Actions' means GitHub Actions: EAH governs GitHub Actions automation, that is, actions and reusable workflows."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/open-questions-and-assumptions.md]
+    epistemic_state: GIVEN
+    decision_status: APPROVED
+    blocking: {proposed: false, rationale: "Recorded human decision.", human_decision: non-blocking}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, user message after the Phase 0 checkpoint, '1. Actions mean github actions'"}
+    related_ids: [OQ-002, CLM-016]
+  - id: CLM-027
+    statement: "PROPOSED reading of OQ-002 under CLM-020 and CLM-026: the organization inventory, the names of the control-plane and distribution-plane organizations, and the ownership of the three controller App registrations are adopter configuration recorded when EAH is installed. The defaults are the v5 names enterprise-platform and enterprise-actions. EAH must work for any number of organizations from one to 200 or more."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/open-questions-and-assumptions.md, specs/product/requirements.md]
+    epistemic_state: PROPOSED
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "Phase 2 repository and App architecture depend on it. Phase 1 writes the dependent requirements as conditional.", human_decision: null}
+    sources: []
+    related_ids: [OQ-002, CLM-020, CLM-026]
+  - id: CLM-028
+    statement: "On GHES, the catalog is served from the CLM-014 fallback, an internal repository readable by all members, until the adopter's site administrator confirms that GHES Pages access meets the catalog access model (OQ-101)."
+    owner: agent-2
+    affected_artifacts: [specs/discovery/discovery-report.md, specs/open-questions-and-assumptions.md, specs/product/requirements.md]
+    epistemic_state: GIVEN
+    decision_status: APPROVED
+    blocking: {proposed: false, rationale: "Recorded human decision.", human_decision: non-blocking}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, user message after the Phase 0 checkpoint, '5. ok'"}
+    related_ids: [OQ-101, CLM-014, CLM-105]
+  - id: CLM-029
+    statement: "Phase 1 is authorized. The project owner also asked to push the specification repository to a remote when possible. No remote, owner, repository name, or visibility has been given yet, so CLM-002 (local commits only) still applies until those are supplied."
+    owner: agent-2
+    affected_artifacts: [specs/program-status.yaml, AGENTS.md]
+    epistemic_state: GIVEN
+    decision_status: APPROVED
+    blocking: {proposed: false, rationale: "Recorded human decision.", human_decision: non-blocking}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, user message after the Phase 0 checkpoint, 'start phase one and let's push when possible'"}
+    related_ids: [CLM-002]
+  - id: CLM-030
+    statement: "EAH must offer an option to be AI-native: agent instructions (AGENTS.md), agent skills, and other aids that help AI agents adopt EAH in any organization and help run it."
+    owner: agent-2
+    affected_artifacts: [specs/product/requirements.md, specs/product/PRD.md]
+    epistemic_state: GIVEN
+    decision_status: APPROVED
+    blocking: {proposed: false, rationale: "Recorded human decision.", human_decision: non-blocking}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, user message during Phase 1, 'add the option to make eah ai native with agent.md and skills and other things that help ai agents help adopt eah by any orgs but also help run it'"}
+    related_ids: [CLM-703, FR-034, FR-035, FR-036]
+  - id: CLM-031
+    statement: "The specification repository is pushed to the public GitHub repository Fabr1ce/enterprise-actions-hub, which may be created for that purpose, and is licensed under the Apache License 2.0. Pull requests are not authorized. Approved commits are never rewritten or force-pushed."
+    owner: agent-2
+    affected_artifacts: [LICENSE, specs/program-status.yaml, AGENTS.md]
+    epistemic_state: GIVEN
+    decision_status: APPROVED
+    blocking: {proposed: false, rationale: "Recorded human decision.", human_decision: non-blocking}
+    sources:
+      - {kind: human-instruction, ref: "Kiro CLI session sess_45911fe7-d8b7-484d-8602-9aee3095cd74, user messages 'let's push when possible' and 'you got the repository right, public, apache license'"}
+    related_ids: [CLM-002, CLM-029, OQ-708]
   - id: CLM-100
     statement: "An enterprise-scope allowed-actions policy exists on GHEC and GHES 3.23: PUT /enterprises/{enterprise}/actions/permissions and PUT /enterprises/{enterprise}/actions/permissions/selected-actions. The latter requires the enterprise policy allowed_actions to be 'selected'. The docs say OAuth app tokens and classic PATs need the admin:enterprise scope."
     owner: agent-3
@@ -341,7 +400,7 @@ claims:
     affected_artifacts: [specs/discovery/discovery-report.md]
     epistemic_state: OPEN
     decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "Catalog access validation depends on it if the product is GHES. Becomes non-blocking if OQ-001 resolves to GHEC. Kept blocking at the Phase 0 checkpoint: GHES support is required (CLM-020), so OQ-101 applies.", human_decision: blocking}
+    blocking: {proposed: true, rationale: "Catalog access validation depends on it if the product is GHES. Becomes non-blocking if OQ-001 resolves to GHEC. Kept blocking at the Phase 0 checkpoint: GHES support is required (CLM-020), so OQ-101 applies. After the checkpoint the project owner accepted the fallback (CLM-028), so it no longer blocks.", human_decision: non-blocking}
     sources:
       - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site", retrieved_at: "2026-12-18T06:58:14Z", product: "GHES", version: "3.23 (HTTP 404)", digest: "sha256:f1de3259f29c45745d90a9a814d3cd44f14c13e3bf4c6d285469f7d644d8cfc2"}
     related_ids: [OQ-101]
@@ -411,8 +470,8 @@ claims:
     owner: agent-3
     affected_artifacts: [specs/discovery/discovery-report.md, specs/open-questions-and-assumptions.md]
     epistemic_state: PROPOSED
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "Phase 2 hosting boundaries and the Phase 4 runner controls depend on it.", human_decision: null}
+    decision_status: APPROVED
+    blocking: {proposed: true, rationale: "Phase 2 hosting boundaries and the Phase 4 runner controls depend on it. Approved by the project owner after the Phase 0 checkpoint.", human_decision: non-blocking}
     sources: []
     related_ids: [OQ-103, CLM-014, CLM-022, CLM-110]
   - id: CLM-112
@@ -420,10 +479,36 @@ claims:
     owner: agent-3
     affected_artifacts: [specs/discovery/discovery-report.md, specs/open-questions-and-assumptions.md]
     epistemic_state: PROPOSED
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "Phase 2 platform design and the Phase 4 publishing controls depend on the supported version range.", human_decision: null}
+    decision_status: APPROVED
+    blocking: {proposed: true, rationale: "Phase 2 platform design and the Phase 4 publishing controls depend on the supported version range. Approved by the project owner after the Phase 0 checkpoint.", human_decision: non-blocking}
     sources: []
     related_ids: [OQ-102, CLM-106, CLM-020]
+  - id: CLM-113
+    statement: "On GHEC and GHES 3.23, organization members have read access to every internal repository in the enterprise, including repositories in organizations they are not a member of. Internal repositories are not visible to outside collaborators. On GHEC, internal repositories require an enterprise account."
+    owner: agent-3
+    affected_artifacts: [specs/product/requirements.md, specs/discovery/discovery-report.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence for the catalog access design (FR-004, FR-005).", human_decision: null}
+    sources:
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/about-repositories", retrieved_at: "2026-12-19T21:13:42Z", product: "GHEC", version: "latest", digest: "sha256:6a9671a08d9405b2d5d75369ea7723760bade9289ba01386d4298a909d06ec86"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/repositories/creating-and-managing-repositories/about-repositories", retrieved_at: "2026-12-19T21:13:42Z", product: "GHES", version: "3.23", digest: "sha256:4a825744b8e314503655ad7122a054d14f38cbe6584c481668d34d20154b1020"}
+    verified_at: "2026-12-19T21:13:42Z"
+    related_ids: [CLM-014, CLM-023, CLM-104]
+  - id: CLM-114
+    statement: "On GHEC, Copilot reads AGENTS.md files anywhere in a repository, with the nearest one taking precedence, and also accepts .github/copilot-instructions.md. Agent skills are directories with a SKILL.md file (Markdown with YAML frontmatter) under .github/skills, .claude/skills, or .agents/skills; the Agent Skills specification is an open standard used by several AI systems. A skill's allowed-tools field can pre-approve tools so the agent does not ask before using them. On GHES 3.23, Copilot features are not integrated into the server; developers use Copilot through a cloud account or Copilot CLI configured for GHES, including air-gapped setups."
+    owner: agent-3
+    affected_artifacts: [specs/product/requirements.md]
+    epistemic_state: VERIFIED
+    decision_status: UNDECIDED
+    blocking: {proposed: false, rationale: "Recorded evidence for FR-034 to FR-036 and NFR-021 to NFR-023.", human_decision: null}
+    sources:
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions", retrieved_at: "2026-12-20T00:10:30Z", product: "GHEC", version: "latest", digest: "sha256:838faea49755f419cd6406541a092ef1c79aade542984080c60f05ed313f773b"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/customizations/agent-skills", retrieved_at: "2026-12-20T00:10:29Z", product: "GHEC", version: "latest", digest: "sha256:14b718fdea29c39db583cee34ecd2d23a5e79b13dcfc0cf23f3ee19093f46b49"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills", retrieved_at: "2026-12-20T00:10:29Z", product: "GHEC", version: "latest", digest: "sha256:1d00c434f35224180650f17d27c4a8f7bf406d76b3ccfe9476de13cc0d32758c"}
+      - {kind: official-documentation, ref: "https://docs.github.com/en/enterprise-server@3.23/copilot/copilot-on-ghes/about-copilot-on-ghes", retrieved_at: "2026-12-20T00:10:31Z", product: "GHES", version: "3.23", digest: "sha256:a442de0f11993e3cfa8128ccb3e587e5b1fee91a65600b8c4b82964296bfd8b7"}
+    verified_at: "2026-12-20T00:10:31Z"
+    related_ids: [CLM-030, CLM-703]
   - id: CLM-200
     statement: "Security observations from the reference, for Phase 4 only and not yet requirements: a long-lived PAT is passed to a third-party action; GITHUB_TOKEN contents: write publishes catalog data; harden-runner runs in audit mode, which does not block egress; every active uses: reference is pinned to a full commit SHA and Dependabot is configured."
     owner: agent-4
@@ -449,8 +534,8 @@ claims:
     owner: agent-4
     affected_artifacts: [specs/discovery/discovery-report.md, specs/security/audit-and-retention.md]
     epistemic_state: OPEN
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "The audit architecture depends on it, and retention periods must not be invented. Kept blocking at the Phase 0 checkpoint until the proposal in CLM-204 is decided.", human_decision: blocking}
+    decision_status: SUPERSEDED
+    blocking: {proposed: true, rationale: "The audit architecture depends on it, and retention periods must not be invented. Kept blocking at the Phase 0 checkpoint until the proposal in CLM-204 is decided. Superseded by CLM-204, approved after the checkpoint.", human_decision: non-blocking}
     sources: []
     related_ids: [OQ-201]
   - id: CLM-203
@@ -472,7 +557,43 @@ claims:
     owner: agent-4
     affected_artifacts: [specs/discovery/discovery-report.md, specs/open-questions-and-assumptions.md]
     epistemic_state: PROPOSED
-    decision_status: UNDECIDED
-    blocking: {proposed: true, rationale: "Phase 1 non-functional targets and the Phase 4 audit specification depend on it.", human_decision: null}
+    decision_status: APPROVED
+    blocking: {proposed: true, rationale: "Phase 1 non-functional targets and the Phase 4 audit specification depend on it. Approved by the project owner after the Phase 0 checkpoint.", human_decision: non-blocking}
     sources: []
     related_ids: [OQ-201, CLM-202, CLM-203]
+  - id: CLM-700
+    statement: "PROPOSED MVP boundary in specs/product/PRD.md section 5. The specification still covers every capability; the boundary only orders implementation. Later: upstream monitoring (FR-026), the sandbox integration (FR-015), automatic detection of broader-than-profile use (FR-025), consumer notification and automatic retirement (FR-027), and usage analytics (FR-030)."
+    owner: agent-1
+    affected_artifacts: [specs/product/PRD.md, specs/product/requirements.md]
+    epistemic_state: PROPOSED
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "Phase 6 planning orders epics by it. Decided at the Phase 1 checkpoint.", human_decision: null}
+    sources: []
+    related_ids: [FR-015, FR-025, FR-026, FR-027, FR-030]
+  - id: CLM-701
+    statement: "The Phase 1 product baseline (PRD, personas, journeys, 37 functional and 23 non-functional requirements, 70 acceptance criteria, success metrics) is PROPOSED for approval at the Phase 1 checkpoint. Requirements with a non-empty 'Conditional on' list are not normative for the affected parts until those items are decided."
+    owner: agent-1
+    affected_artifacts: [specs/product/PRD.md, specs/product/personas.md, specs/product/user-journeys.md, specs/product/requirements.md, specs/product/acceptance-criteria.md, specs/product/success-metrics.md]
+    epistemic_state: PROPOSED
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "Phase 2 architecture is built on the approved product baseline.", human_decision: null}
+    sources: []
+    related_ids: [CLM-700]
+  - id: CLM-702
+    statement: "The freshness, reconciliation, availability, RTO and RPO, accessibility, adoption, and request-turnaround targets are unknown. No approved evidence supplies them, so they are not invented."
+    owner: agent-1
+    affected_artifacts: [specs/product/requirements.md, specs/product/acceptance-criteria.md, specs/product/success-metrics.md]
+    epistemic_state: OPEN
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "Not a Phase 2 prerequisite, but AC-011 and AC-053 to AC-056 and AC-061 cannot pass without the targets, so final readiness stays NO-GO until they are set.", human_decision: null}
+    sources: []
+    related_ids: [OQ-700, OQ-701, OQ-702, OQ-703, OQ-704, OQ-705, OQ-706]
+  - id: CLM-703
+    statement: "PROPOSED design of the AI-native option (CLM-030): AGENTS.md in every EAH repository; adoption and operations skills in the open Agent Skills format under .agents/skills/, chosen over .github/skills because it is not tied to one AI product; machine-readable records and documented workflow inputs; agents act only as the human who runs them or read-only, never hold App keys, never count as approvers, and change things only through reviewed pull requests; no skill pre-approves a write-capable tool; all of it optional, with EAH fully usable without AI. The files themselves are written as non-executable templates by agent-8 in Phase 5."
+    owner: agent-1
+    affected_artifacts: [specs/product/requirements.md, specs/product/acceptance-criteria.md, specs/product/PRD.md]
+    epistemic_state: PROPOSED
+    decision_status: UNDECIDED
+    blocking: {proposed: true, rationale: "Phase 2 must place agent support in the architecture and the Phase 4 threat model must cover it. Decided at the Phase 1 checkpoint.", human_decision: null}
+    sources: []
+    related_ids: [CLM-030, CLM-114, RISK-700, FR-034, FR-035, FR-036, NFR-021, NFR-022, NFR-023]

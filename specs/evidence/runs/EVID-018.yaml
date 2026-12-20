@@ -1,0 +1,22 @@
+id: EVID-018
+schema_version: 1
+record_type: evidence-record
+stage: phase-1
+check: validator-unit-tests
+tool:
+  name: pytest
+  version: pytest 9.2.0
+command: .venv/bin/pytest -q -p no:randomly
+inputs:
+  tree_digest: sha256:064615ff0bbfb3961ecb1446764912423902fed1668a366f5c0d7723b24d5b63
+  paths:
+  - tools/validate
+artifact_refs:
+- tools/validate
+requirement_refs: []
+started_at: '2026-12-20T00:24:21Z'
+finished_at: '2026-12-20T00:27:26Z'
+result: pass
+exit_code: 0
+output_digest: sha256:8daf40160ce3f45912a3aae7465a4f0d6009e5db6bc35ec229d944c552f33f90
+output_location: specs/evidence/outputs/EVID-018.txt
